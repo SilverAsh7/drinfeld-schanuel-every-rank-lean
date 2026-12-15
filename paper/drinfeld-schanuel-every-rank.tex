@@ -1,0 +1,3144 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Schanuel-type theorems for Drinfeld modules of every rank at the infinite place (Version 1)},
+  pdfauthor={Dakota Charles Baker},
+  pdfsubject={Version 1, 14 December 2026},
+  pdfkeywords={Drinfeld modules, Schanuel's conjecture, algebraic independence, periods, quasi-periods, Anderson generating functions, Drinfeld modular forms}
+}
+
+%
+%
+\newif\ifdraft
+\draftfalse
+%
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{fact}[theorem]{Fact}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\newtheorem*{citedthm}{Theorem A of \cite{Bak26a}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+
+\newcommand{\Fq}{\mathbb{F}_q}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Fbar}{\overline{\mathbb{F}}_q}
+\newcommand{\Ci}{\mathbb{C}_\infty}
+\newcommand{\ki}{k_\infty}
+\newcommand{\kbar}{\overline{k}}
+\newcommand{\Tate}{\mathbb{T}}
+\newcommand{\LL}{\mathbb{L}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Aff}{\mathbb{A}}
+\newcommand{\Ga}{\mathbb{G}_a}
+\newcommand{\Gm}{\mathbb{G}_m}
+\newcommand{\OT}{\mathcal{O}_T}
+\newcommand{\KT}{K_T}
+\newcommand{\QT}{Q_T}
+\newcommand{\OmT}{\Omega_T}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\fg}{\mathfrak{g}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\pit}{\widetilde{\pi}}
+\newcommand{\eC}{e_C}
+\DeclareMathOperator{\trdeg}{trdeg}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Loc}{Loc}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Stab}{Stab}
+\DeclareMathOperator{\Mat}{Mat}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\divv}{div}
+\DeclareMathOperator{\Res}{Res}
+
+\title[Schanuel-type theorems for Drinfeld modules of every rank]{Schanuel-type
+theorems for Drinfeld modules of every rank at the infinite place}
+
+\author{Dakota Charles Baker}
+\email{dcb@dakotacharlesbaker.com}
+
+\subjclass[2020]{Primary 11J93; Secondary 11G09, 11J81, 11F52}
+\keywords{Drinfeld modules, Schanuel's conjecture, algebraic independence,
+periods and quasi-periods, Anderson generating functions, Kummer theory,
+Drinfeld modular function}
+
+\begin{document}
+
+\begin{abstract}
+Let $\phi$ be a Drinfeld $\Fq[T]$-module of rank $r\ge1$ over the algebraic
+closure $\kbar$ of $k=\Fq(\theta)$, with exponential $e_\phi$, period lattice
+$\Lambda_\phi$, and endomorphism field $E_\phi$ of degree $s$ over $k$, and let
+$\cP_\phi$ be the field generated over $\kbar$ by its periods and
+quasi-periods.  We prove that for all $u_1,\dots,u_n$ in $\Ci$,
+\[
+  \trdeg_k k\bigl(\cP_\phi,u_1,\dots,u_n,e_\phi(u_1),\dots,e_\phi(u_n)\bigr)
+  \ \ge\ \frac{r^2}{s}+\dim_{E_\phi}\frac{k\Lambda_\phi+\sum_iE_\phi u_i}
+  {k\Lambda_\phi},
+\]
+that the bound is sharp for every possible overlap of the $u_i$ with the
+rational period space $k\Lambda_\phi$, that the second term is multiplied by
+$r$ when the quasi-logarithms of the $u_i$ are adjoined, and that
+$\trdeg_kk(u,e_\phi(u))\ge\dim_{E_\phi}\sum_iE_\phi u_i$.  The arguments may
+be transcendental and $E_\phi/k$ may be inseparable.  In rank one these
+statements reduce to Denis's conjecture for the Carlitz module, which we
+proved in earlier work; the content of this paper is the case $r\ge2$.  We
+give the rank-two statements with the quasi-logarithms in projected form, and
+we prove that the iterated values of the exponential and of the
+quasi-periodic functions at algebraic points form an algebraically
+independent family over the field of logarithms of algebraic points.  For a
+finite family of Drinfeld modules the naive count $\sum_ir_i^2/s_i$ is false,
+for two different reasons; we give the two counterexamples and prove the
+sharp inequality whose pure term is the dimension $g_*$ of the Zariski
+closure of the $T$-adic Galois image of the family.  For pairwise
+non-isogenous modules without extra endomorphisms,
+$g_*=1+\sum_i(r_i^2-1)$.  The proofs compute the transcendence degree of the
+Anderson generating functions of arbitrary arguments by Kummer theory at the
+prime $T$, over finitely generated fields, and pass from functions to numbers
+by the Frobenius incidence formula.  With the same method and the open image
+theorem of Pink we prove a modular Schanuel inequality and a modular
+Lindemann--Weierstrass theorem for the Drinfeld modular function $j$ and its
+Hasse derivatives at several points.
+\end{abstract}
+
+\maketitle
+
+\begin{center}
+\small Version 1, 14 December 2026
+\end{center}
+
+\ifdraft
+\begin{center}
+\fcolorbox{red!70!black}{red!8}{\parbox{0.92\linewidth}{\centering
+\textbf{DRAFT --- NOT FOR POSTING.}\\[2pt]
+\small The posting gate in the author's note is open.  The posting copy
+removes this banner only after every item is closed.}}
+\end{center}
+\fi
+
+%
+\section{Introduction}
+\label{sec:intro}
+
+\subsection{Setting}
+
+Let $q$ be a power of a prime $p$, let $A=\Fq[T]$, $k=\Fq(\theta)$ and
+$\ki=\Fq((1/\theta))$, and let $\Ci$ be the completion of an algebraic closure
+of $\ki$.  We write $\kbar$ for the algebraic closure of $k$ in $\Ci$ and
+$\tau$ for the $q$-th power map.  A Drinfeld $A$-module $\phi$ of rank $r\ge1$
+over $\kbar$, with characteristic map $T\mapsto\theta$, is given by
+\[
+  \phi_T=\theta+\kappa_1\tau+\dots+\kappa_r\tau^r,\qquad
+  \kappa_1,\dots,\kappa_r\in\kbar,\quad \kappa_r\ne0 .
+\]
+Its exponential $e_\phi$ is an entire $\Fq$-linear function with
+$e_\phi(\theta z)=\phi_T(e_\phi(z))$ and $e_\phi'=1$, and its kernel
+$\Lambda_\phi$ is a discrete $A$-lattice of rank $r$ in $\Ci$
+\cite{Dri74,Gos96}.  An endomorphism $b$ of $\phi$ acts on $\Ci$ through its
+differential $db$, the constant coefficient of the additive polynomial $b$;
+we write
+\[
+  E_\phi=\Frac\bigl(d\End_{\kbar}(\phi)\bigr)\subset\kbar,\qquad
+  s=s_\phi=[E_\phi:k],\qquad h=h_\phi=r/s .
+\]
+For $1\le j<r$ the function
+\[
+  F_{\phi,j}(z)=\sum_{m\ge0}\theta^m e_\phi\bigl(z/\theta^{m+1}\bigr)^{q^j}
+\]
+is the entire quasi-periodic function of the biderivation $T\mapsto\tau^j$:
+it is $\Fq$-linear, has no linear term, and satisfies
+$F_{\phi,j}(\theta z)-\theta F_{\phi,j}(z)=e_\phi(z)^{q^j}$
+\cite{Gek89,Yu90}.  %
+Let
+\[
+  \cP_\phi=\kbar\bigl(\lambda,F_{\phi,j}(\lambda):\lambda\in\Lambda_\phi,\
+  1\le j<r\bigr)
+\]
+be the field of periods and quasi-periods.  For $u=(u_1,\dots,u_n)\in\Ci^n$
+put
+\[
+  \ell_\phi(u)=\dim_{E_\phi}\sum_iE_\phi u_i,\qquad
+  d_\phi(u)=\dim_{E_\phi}\frac{k\Lambda_\phi+\sum_iE_\phi u_i}{k\Lambda_\phi}.
+\]
+Here $k\Lambda_\phi$ is the $k$-vector space spanned by the periods; it is an
+$E_\phi$-vector space of dimension $h$.
+
+\subsection{Drinfeld modules of every rank}
+
+\begin{introthm}
+\label{thm:A}
+Let $\phi$ be a Drinfeld $A$-module of rank $r\ge1$ over $\kbar$, let
+$n\ge0$, and let $u_1,\dots,u_n\in\Ci$ be arbitrary.  Write $e=e_\phi$,
+$F_j=F_{\phi,j}$, $s=s_\phi$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\trdeg_{\kbar}\cP_\phi=r^2/s$.
+\item $\trdeg_kk\bigl(u,e(u)\bigr)\ge\ell_\phi(u)$ and
+$\trdeg_kk\bigl(u,e(u),F_j(u_i):1\le i\le n,\,1\le j<r\bigr)\ge r\,\ell_\phi(u)$.
+\item $\trdeg_kk\bigl(\cP_\phi,u,e(u)\bigr)\ge r^2/s+d_\phi(u)$.
+\item $\trdeg_kk\bigl(\cP_\phi,u,e(u),F_j(u_i):1\le i\le n,\,1\le j<r\bigr)
+\ge r^2/s+r\,d_\phi(u)$.
+\end{enumerate}
+In particular, if $u_1,\dots,u_n$ are linearly independent over $E_\phi$, then
+$\trdeg_kk(\cP_\phi,u,e(u))\ge r^2/s+\max(0,n-r/s)$, and if they are linearly
+independent over $E_\phi$ modulo $k\Lambda_\phi$, then
+$\trdeg_kk(\cP_\phi,u,e(u))\ge r^2/s+n$.  The bounds in \textup{(iii)} and
+\textup{(iv)} are sharp: for every $n$ and every $c$ with
+$0\le c\le\min(n,r/s)$ there are $u_1,\dots,u_n$, linearly independent over
+$E_\phi$ with $\dim_{E_\phi}(k\Lambda_\phi\cap\sum_iE_\phi u_i)=c$, for which
+both are equalities.
+\end{introthm}
+
+The correction term $d_\phi(u)$ cannot be replaced by $n$ under linear
+independence over $E_\phi$ alone: for one nonzero period $u_1=\lambda$ the
+field $k(\cP_\phi,u_1,e(u_1))$ is $k(\cP_\phi)$.  The independence in (ii)
+is independence for the action of the endomorphisms on $\Ci$ through their
+differentials; independence of the $u_i$ as points of the module is a
+different condition and is not sufficient (Remark~\ref{rem:module-points}).
+There is no hypothesis on the arithmetic nature of the $u_i$, and no
+separability hypothesis on $E_\phi/k$.  Theorem~\ref{thm:A}(ii) is part of an
+exact formula: if the $u_i$ are linearly independent over $E_\phi$, then
+$\trdeg_kk(u,e(u),F_j(u_i))=rn+p$, where $p\ge0$ is the local dimension of an
+analytic incidence set (Theorem~\ref{thm:exact}).
+
+For $r=1$ every $\phi$ is isomorphic over $\kbar$ to the Carlitz module, and
+Theorem~\ref{thm:A}(ii) is Denis's conjecture for the Carlitz module in the
+form stated by Pellarin \cite[\S2]{Pel17}, which we proved in
+\cite[Theorem~1]{Bak26a}; parts (iii) and (iv) follow from it in rank one
+(Section~\ref{subsec:rank-one}).  The new content of Theorem~\ref{thm:A} is
+the case $r\ge2$.
+
+\subsection{Rank two}
+
+For a Drinfeld module of rank two the field $\cP_\phi$ is generated by two
+periods $\omega_1,\omega_2$ and their values under $F=F_{\phi,1}$, and
+$s\in\{1,2\}$.  For a finite tuple $U$ in $\Ci$ and a subtuple $S\subseteq U$
+write $r_U=\dim_{E_\phi}\langle U\rangle_{E_\phi}$ and
+\[
+  T(U;S)=\trdeg_kk\bigl(U,e_\phi(U),F(S)\bigr),
+\]
+where $e_\phi(U)$ and $F(S)$ denote the tuples of values.
+
+\begin{introthm}
+\label{thm:B}
+Let $\phi$ be a Drinfeld $A$-module of rank two over $\kbar$, with $s=s_\phi$.
+For every finite tuple $U$ in $\Ci$ there is an integer $p_U\ge0$, the local
+dimension of an analytic incidence set \textup{(}Section~\ref{subsec:rank-two}\textup{)},
+such that for every subtuple $S\subseteq U$
+\[
+  r_U+r_S+p_U\ \le\ T(U;S)\ \le\ r_U+r_S+\trdeg_kk\bigl(e_\phi(U)\bigr),
+  \qquad T(U;U)=2r_U+p_U .
+\]
+Consequently, for $u=(u_1,\dots,u_n)$ with $b=d_\phi(u)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\trdeg_kk(\cP_\phi,u,e_\phi(u))\ge4/s+b$, and
+$\trdeg_kk(\cP_\phi,u,e_\phi(u),F(u))=4/s+2b+p$ for an integer $p\ge0$;
+\item if $J\subseteq\{1,\dots,n\}$ and
+$b_J=\dim_{E_\phi}\bigl(k\Lambda_\phi+\sum_{j\in J}E_\phi u_j\bigr)/k\Lambda_\phi$,
+then $\trdeg_kk(\cP_\phi,u,e_\phi(u),F(u_j):j\in J)\ge4/s+b+b_J$;
+\item if $u_1,\dots,u_n$ are linearly independent over $E_\phi$, then
+\[
+  \trdeg_kk(u,e_\phi(u))\ge n,\quad
+  \trdeg_kk(u,e_\phi(u),F(u))\ge2n,\quad
+  \trdeg_kk(\cP_\phi,u,e_\phi(u))\ge\tfrac4s+\max\bigl(0,n-\tfrac2s\bigr).
+\]
+\end{enumerate}
+\end{introthm}
+
+\subsection{Iterated values}
+
+Let $\cH_\phi=\{w\in\Ci:e_\phi(w)\in\kbar\}$, the space of logarithms of
+algebraic points; it contains $k\Lambda_\phi$.  Let $B_\phi$ be the algebraic
+closure in $\Ci$ of $\kbar(w,F_{\phi,j}(w):w\in\cH_\phi,\,1\le j<r)$; it
+contains $\cP_\phi$.
+
+\begin{introthm}
+\label{thm:C}
+Let $\phi$ be a Drinfeld $A$-module of rank $r$ over $\kbar$, and let
+$a_1,\dots,a_n\in\kbar$ be linearly independent over $E_\phi$.  Form the
+rooted trees with roots $a_1,\dots,a_n$ in which every vertex $x$ has the $r$
+children $e_\phi(x),F_{\phi,1}(x),\dots,F_{\phi,r-1}(x)$.  Then the values at
+all vertices other than the roots, at all finite depths, are algebraically
+independent over $B_\phi$, in particular over $\cP_\phi$.
+\end{introthm}
+
+For the Carlitz module the tree with root $1$ is the chain $1$, $\eC(1)$,
+$\eC(\eC(1))$, \dots, and Theorem~\ref{thm:C} contains the algebraic
+independence of $\eC(1)$ and $\eC(\eC(1))$ over $k$ \cite[Corollary~1]{Bak26a}.
+
+\subsection{Families}
+
+Let $\phi_1,\dots,\phi_n$ be Drinfeld $A$-modules over $\kbar$ of ranks
+$r_1,\dots,r_n$, and let $\cP$ be the compositum of the fields
+$\cP_{\phi_i}$.  Let $K_0\subset\kbar$ be a finite extension of $k$ over which
+the $\phi_i$ and all their endomorphisms are defined, and let
+\[
+  \rho_T\colon\Gal(K_0^{\rm sep}/K_0)\longrightarrow
+  \prod_i\GL_{r_i}\bigl(\Fq((t))\bigr)
+\]
+be the representation on the $T$-adic Tate modules, written in bases of the
+period lattices.  Let $g_*$ be the dimension of the Zariski closure of its
+image; it does not change under finite extensions of $K_0$.  The naive count
+$\sum_ir_i^2/s_{\phi_i}$ for $\trdeg\cP$ is false for every family of at
+least two modules, because the period $\pit$ of the Carlitz module lies in
+every $\cP_{\phi_i}$; and even after this is corrected, logarithm directions
+can be identified by purely inseparable maps (Section~\ref{subsec:counter}).
+
+\begin{introthm}
+\label{thm:D}
+With this notation, $\trdeg_{\kbar}\cP=g_*$, and for all $u_{ij}\in\Ci$
+\[
+  \trdeg_kk\bigl(\cP,u_{ij},e_{\phi_i}(u_{ij})\bigr)\ \ge\ g_*+d_*,
+\]
+where $d_*$ is the number of independent logarithm directions defined in
+Section~\ref{subsec:normalize}.  With the quasi-logarithms of the $u_{ij}$
+adjoined the bound is $g_*+R_*$, where $R_*$ is defined there.  Both bounds are
+sharp.  If every $E_{\phi_i}/k$ is separable and the $\phi_i$ are pairwise
+non-isogenous, then $d_*=\sum_id_{\phi_i}(u_{i\bullet})$, where
+$u_{i\bullet}$ is the tuple of arguments of $\phi_i$.
+\end{introthm}
+
+\begin{introthm}
+\label{thm:E}
+If $\phi_1,\dots,\phi_n$ are pairwise non-isogenous and
+$\End_{\kbar}(\phi_i)=A$ for every $i$, then $g_*=1+\sum_i(r_i^2-1)$.
+Consequently $\trdeg_{\kbar}\cP=1+\sum_i(r_i^2-1)$, and for all
+$u_{ij}\in\Ci$
+\[
+  \trdeg_kk\bigl(\cP,u_{ij},e_{\phi_i}(u_{ij})\bigr)\ \ge\
+  1+\sum_i(r_i^2-1)+\sum_id_{\phi_i}(u_{i\bullet}).
+\]
+\end{introthm}
+
+\subsection{The Drinfeld modular function}
+
+Let $\Omega=\Ci\setminus\ki$ be the Drinfeld upper half-plane and $j$ the
+Drinfeld modular function.  For $m\ge0$ let $\partial^{[m]}$ be the $m$-th Hasse
+derivative in the variable $z\in\Omega$, and put
+$J_m=s_0^{-m}\partial^{[m]}j$ with a fixed normalization $s_0\in\{1,-\pit\}$.
+Call $z=(z_1,\dots,z_n)\in\Omega^n$ \emph{free} if no $z_i$ is quadratic over
+$k$ (separable or not) and $z_i\ne\gamma z_l$ for $i\ne l$ and every
+$\gamma\in\GL_2(k)$.
+
+\begin{introthm}
+\label{thm:F}
+Let $z\in\Omega^n$ be free.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let $m_i\ge2$ be integers, and let $F(z)$ be any subtuple, of length $N$,
+of the $3n$ numbers $j(z_i)$, $J_1(z_i)$, $J_{m_i}(z_i)$, together with $\pit$
+or without it.
+Then $\trdeg_kk(z,F(z))\ge N$.  More precisely, for every irreducible
+variety $Z$ over $\kbar$ containing $(z,F(z))$, every local irreducible
+component through $z$ of the analytic set
+\[
+  \cI_Z=\{w\in\Omega^n:(w,F(w))\in Z\}
+\]
+has dimension $\dim Z-N$.
+\item If every $z_i$ is algebraic over $k$, then for any integers
+$1\le a_i<b_i$ the $3n+1$ numbers $\pit$, $j(z_i)$, $J_{a_i}(z_i)$,
+$J_{b_i}(z_i)$, $1\le i\le n$, are algebraically independent over $k$.
+\end{enumerate}
+\end{introthm}
+
+Ordinary second derivatives cannot be used in characteristic two, where
+$d^2/dz^2$ vanishes identically, and the freeness hypothesis cannot be
+weakened to distinctness, since $j(z+1)=j(z)$.  The higher Hasse derivatives
+are algebraic over $j,J_1,J_2$ (Proposition~\ref{prop:jet}).
+
+\subsection{The method}
+
+The proofs have a functional half and a numerical half.  For $z\in\Ci$ let
+$f_z(t)=\sum_{m\ge0}e_\phi(z/\theta^{m+1})t^m$ be the Anderson generating
+function \cite{ABP04,Pap08}.  Its Taylor coefficients at $t=0$ form a compatible
+system of $T$-power division points of $e_\phi(z)$, so the Galois group of a
+finitely generated field containing the data acts on them through the $T$-adic
+Tate module and the Kummer cocycle of $e_\phi(z)$.  The open image theorem of
+Pink \cite{Pin97} gives the linear part, and a Kummer argument at the prime
+$T$ over finitely generated fields, with a Northcott finiteness statement in
+place of heights over global fields, gives the translations; no continuity of
+the Galois action for the $\infty$-adic topology is used.  The result
+(Theorem~\ref{thm:F-rank}) is that the twisted generating functions
+$f_z^{(1)},\dots,f_z^{(r)}$ of arbitrary arguments $z_1,\dots,z_b$ have
+transcendence degree $r\dim_{E_\phi}\sum_iE_\phi z_i$ over $\Ci(t)$.  The
+numerical half is the Frobenius incidence formula of \cite[Theorem~A]{Bak26a},
+applied to the Frobenius system satisfied by $f_z^{(1)},\dots,f_z^{(r)}$ with
+the marking $t=\theta$; the shift by one twist makes the system regular along
+the backward orbit $\theta^{1/q^N}$.  For families the linear part is replaced
+by the Zariski closure of the joint image, computed through a descent lemma for
+rational Frobenius systems over finitely generated fields
+(Lemma~\ref{lem:descent}), and for the modular function the Galois action
+is on the comparison matrices of a moving family of rank-two modules.
+
+\subsection{Related work}
+%
+%
+
+\emph{Rank one.}  Denis conjectured an analogue of Schanuel's conjecture for
+the Carlitz exponential \cite{Den95}, and Pellarin stated the form without
+derivatives for arbitrary arguments \cite{Pel17}; it is proved in
+\cite[Theorem~1]{Bak26a}, where the earlier cases due to Wade, Yu, Thiery,
+Papanikolas, Denis and Todorov are recorded.
+
+\emph{Algebraic arguments.}  Yu proved the transcendence of periods and of the
+values of $e_\phi$ at nonzero algebraic points \cite{Yu86}, and the analogue of
+the analytic subgroup theorem \cite{Yu97}; Brownawell proved the linear
+independence of periods, quasi-periods and logarithms of algebraic points
+\cite{Bro01}, and Thiery proved the Lindemann--Weierstrass theorem for
+Drinfeld modules \cite{Thi95}.  Papanikolas introduced the Tannakian method
+for $t$-motives, based on the criterion of Anderson, Brownawell and
+Papanikolas \cite{ABP04,Pap08}, and with it Chang and Papanikolas determined
+the algebraic relations among periods, quasi-periods and logarithms of
+algebraic points of a single Drinfeld module, first in rank two \cite{CP11}
+and then in every rank \cite{CP12}: for a Drinfeld module over $\kbar$ whose
+endomorphism field is separable over $k$, the field $\cP_\phi$ has
+transcendence degree $r^2/s$, and logarithms of algebraic points which are
+linearly independent over $E_\phi$ modulo the periods, together with their
+quasi-logarithms, are algebraically independent over $\cP_\phi$.  Chang,
+Papanikolas and Yu treated Carlitz zeta values by the same method
+\cite{CPY11}.  Theorem~\ref{thm:A}(i) and (iv) at points with algebraic
+exponentials are the lower-bound halves of these results.  To our knowledge
+Theorem~\ref{thm:A} is new for arguments with transcendental exponentials in
+every rank $r\ge2$; no separability hypothesis on $E_\phi/k$ is made in it.
+At the finite places, \cite[Theorems~6.7 and~6.8]{Bak26a} give
+the corresponding incidence formula for Drinfeld modules of every rank, for
+arguments in the domain of convergence of the $v$-adic exponential, where no
+periods occur.
+
+\emph{Galois images.}  The open image theorem for one Drinfeld module is due to
+Pink \cite{Pin97} at finitely many places and to Pink and R\"utsche
+\cite{PR09} adelically.  Pink proved the openness of the Kummer image for
+finitely generated submodules of a Drinfeld module without extra
+endomorphisms over a finitely generated field \cite[Theorem~1.6]{Pin16}.
+Lemma~\ref{lem:kummer} below is a one-prime statement of this kind for
+arbitrary endomorphism rings, with the proof we need.
+
+\emph{Families.}  To our knowledge no lower bound for the transcendence degree
+of the periods of several Drinfeld modules, or for the corresponding
+Schanuel-type inequality, has been stated before.  The relation that puts
+$\pit$ in every $\cP_\phi$ is the determinant (Legendre) relation, due to
+Anderson in general and to Gekeler in rank two \cite{Gek89b}; on Tate modules
+it says that the determinant of a Drinfeld module is a rank-one module
+\cite{vdH04}.
+
+\emph{The modular function.}  For one point, Pellarin conjectured the analogue
+of Nesterenko's theorem \cite{Nes96} for Drinfeld quasi-modular forms
+\cite{Pel14}, and \cite[Theorem~A]{Bak26b} proves that for algebraic
+non-quadratic $z$ the numbers $\pit$, $u(z)$, $E(z)$, $g(z)$, $h(z)$ are
+algebraically independent over $k$; the content of Theorem~\ref{thm:F} lies in
+the joint statement for several points and in the incidence formula at
+transcendental arguments.  Binyamini, Novikov and Saettone proved the
+functional Ax--Schanuel theorem for the Drinfeld modular function
+\cite{BNS26}; it is not used here.
+
+\emph{Characteristic zero.}  Schanuel's conjecture is open, and Ax proved its
+functional analogue \cite{Ax71}.  The modular and quasi-modular analogues are
+due to Nesterenko for one point \cite{Nes96} and were the subject of
+conjectures of Bertrand \cite{Ber97}.  In recent preprints, Goel states, for
+every non-CM $\tau$ in the upper half-plane, that
+$\trdeg\overline{\mathbb Q}(e^{2\pi i\tau},\tau,\pi,E_2,E_4,E_6)\ge5$
+\cite[Theorem~1.1]{Goe26a}; for $m$ pairwise inequivalent non-CM points, the
+lower bound $3m$ for the values of the modular function and its first two
+derivatives, and lower bounds in the presence of CM points, of $\pi$ and of
+logarithms of the nomes \cite[Theorems~1.1 and~1.2]{Goe26b}; and the
+conjectures of Bertrand and of Waldschmidt on the values of $J$, $DJ$, $D^2J$
+at multiplicatively independent algebraic nomes \cite[Theorem~1.3]{Goe26b}.
+Theorem~\ref{thm:F} is a function-field counterpart of the second statement.
+No result of these preprints is used here.
+
+\subsection{Organization}
+
+Section~\ref{sec:prelim} collects the facts on Drinfeld modules, Anderson
+generating functions, Galois images and the Frobenius incidence formula that we
+use.  Section~\ref{sec:northcott} proves a bounded division lemma over
+finitely generated fields, and Section~\ref{sec:functional} the Kummer lemma
+and the functional rank theorem.  Section~\ref{sec:numbers} passes to numbers,
+and Section~\ref{sec:main} proves Theorems~\ref{thm:A}, \ref{thm:B}
+and~\ref{thm:C}.  Section~\ref{sec:families} treats families and proves
+Theorems~\ref{thm:D} and~\ref{thm:E}, and Section~\ref{sec:modular} the
+Drinfeld modular function and Theorem~\ref{thm:F}.
+
+%
+\section{Preliminaries}
+\label{sec:prelim}
+
+\subsection{Notation}
+\label{subsec:notation}
+
+We normalize the absolute value of $\Ci$ by $|\theta|=q$.  For a field $M$
+containing $\Fq$, an integer $j\ge0$ and $f=\sum_ma_mt^m\in M((t))$ we write
+$f^{(j)}=\sum_ma_m^{q^j}t^m$ and $\sigma f=f^{(1)}$; when $M$ is perfect the
+same formula defines $f^{(j)}$ for $j<0$.  The twist $\sigma$ fixes $t$, is
+applied entrywise to vectors and matrices, and on $\Ci$ it is the $q$-th power
+map.  Let $\Tate=\Ci\langle t\rangle$ be the Tate algebra of power series
+converging on the closed unit disc and $\LL=\Frac\Tate$; then $\LL$ is
+contained in $\Ci((t))$ and in the completion $\cG$ of $\Ci(t)$ for the Gauss
+norm, and a transcendence degree of a finitely generated extension of $\Ci(t)$
+inside $\LL$ does not depend on which of the two embeddings is used.
+
+On the coefficient side we write $\OT=\Fq[[t]]$, $\KT=\Fq((t))$,
+$\QT=\Fq(t)$, and $\OmT$ for an algebraic closure of $\KT$.  We identify $A$
+with $\Fq[t]\subset\OT$ by $T\mapsto t$; this is the identification used for
+Tate modules, and it is different from the characteristic map
+$T\mapsto\theta$.  Accordingly a finite extension $E$ of $k=\Fq(\theta)$ gives
+the $\KT$-algebra $E_T=E\otimes_k\KT$, where $k\to\KT$ is $\theta\mapsto t$.
+For a field $K\subset\Ci$ we write $K^{\rm sep}$ for its separable closure in
+$\Ci$ and $G_K=\Gal(K^{\rm sep}/K)$.  For a field $B$ and a point $\xi$ with
+coordinates in an extension of $B$, $\Loc_B(\xi)$ is the Zariski closure of
+$\xi$ over $B$, and $\dim\Loc_B(\xi)=\trdeg_BB(\xi)$.
+
+\subsection{Drinfeld modules}
+
+\begin{fact}[analytic uniformization {\cite{Dri74}, \cite[Chapter~4]{Gos96}}]
+\label{fact:unif}
+%
+Let $\phi$ be a Drinfeld $A$-module of rank $r$ over $\Ci$ with characteristic
+map $T\mapsto\theta$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The exponential $e_\phi$ is an entire, surjective, $\Fq$-linear function
+with $e_\phi(z)=z+O(z^q)$ and $e_\phi(a(\theta)z)=\phi_a(e_\phi(z))$ for
+$a\in A$, and its kernel $\Lambda_\phi$ is a discrete $A$-submodule of $\Ci$,
+free of rank $r$.  For $0\ne a\in A$,
+$\phi[a]=e_\phi\bigl(a(\theta)^{-1}\Lambda_\phi\bigr)$.
+\item Let $\psi$ be a second Drinfeld module of rank $r$.  The morphisms
+$b\colon\phi\to\psi$, that is the $b\in\Ci\{\tau\}$ with
+$b\phi_T=\psi_Tb$, correspond bijectively to the $c\in\Ci$ with
+$c\Lambda_\phi\subseteq\Lambda_\psi$, by $c=db$ and
+$e_\psi(cz)=b(e_\phi(z))$.  Every discrete $A$-submodule of $\Ci$ that is free
+of rank $r$ is the period lattice of a Drinfeld module of rank $r$.
+\end{enumerate}
+\end{fact}
+
+\begin{lemma}
+\label{lem:endo}
+%
+Let $\phi$ be a Drinfeld $A$-module of rank $r$ over $\kbar$ and
+$R=\End_{\kbar}(\phi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The differential $d\colon R\to\kbar$ is an injective ring homomorphism,
+every endomorphism of $\phi$ over $\Ci$ has its coefficients in $\kbar$, and
+the same holds for every morphism between Drinfeld modules over $\kbar$.
+\item $R$ is a free $A$-module of finite rank, $E_\phi=dR\otimes_Ak$ is a field
+acting on $k\Lambda_\phi$, and $r=s_\phi h_\phi$ with
+$h_\phi=\dim_{E_\phi}k\Lambda_\phi$.
+\item The $\ki$-algebra $E_\phi\otimes_k\ki$ is a field.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $b=\sum_{\ell\ge0}b_\ell\tau^\ell$ be a nonzero morphism from $\phi$
+to a Drinfeld module $\psi$, $\psi_T=\theta+\sum_i\kappa'_i\tau^i$.  Comparing
+the coefficients of $\tau^\ell$ in $b\phi_T=\psi_Tb$ gives
+\begin{equation}\label{eq:endo-rec}
+  (\theta^{q^\ell}-\theta)\,b_\ell
+  =\sum_{i=1}^{\min(r,\ell)}\bigl(\kappa'_i\,b_{\ell-i}^{q^i}
+     -b_{\ell-i}\,\kappa_i^{q^{\ell-i}}\bigr).
+\end{equation}
+If $b_0=0$ and $\ell$ is the least index with $b_\ell\ne0$, then
+\eqref{eq:endo-rec} gives $(\theta^{q^\ell}-\theta)b_\ell=0$ with $\ell>0$,
+which is impossible because $\theta$ is transcendental over $\Fq$.  So
+$db=b_0\ne0$, and $d$ is injective.  For algebraicity, let $n$ be the
+$\tau$-degree of $b$ and compare the coefficients of $\tau^{n+r-i}$ in
+$b\phi_T=\psi_Tb$ for $i=0,1,\dots,n$.  For $i=0$ this gives
+$b_n\kappa_r^{q^n}=\kappa'_rb_n^{q^r}$, so $b_n$ is algebraic over
+$\kbar$; for $i\ge1$ it gives
+$\kappa'_rb_{n-i}^{q^r}-\kappa_r^{q^{n-i}}b_{n-i}=c_i$, where $c_i$ is a
+polynomial in $b_{n-i+1},\dots,b_n$ and the coefficients of $\phi,\psi$, a
+nonzero polynomial equation for $b_{n-i}$ over the field generated by the
+previous coefficients.  Hence every $b_\ell$ is algebraic over $\kbar$, that is,
+lies in $\kbar$.  The same argument applies to endomorphisms over $\Ci$.
+
+(b) By Fact~\ref{fact:unif}(b), $dR$ is a subring of
+$\{c\in\Ci:c\Lambda_\phi\subseteq\Lambda_\phi\}$, which acts faithfully on
+$\Lambda_\phi\cong A^r$; so $R$ is an $A$-submodule of a free $A$-module of
+finite rank, hence free of finite rank.  As $dR$ is a domain finite over $A$,
+$dR\otimes_Ak$ is a field $E_\phi$, and it acts on $k\Lambda_\phi$, which is
+therefore an $E_\phi$-vector space; comparing dimensions over $k$ gives
+$r=s_\phi h_\phi$.
+
+(c) An $A$-basis $\lambda_1,\dots,\lambda_r$ of $\Lambda_\phi$ is linearly
+independent over $\ki$.  Otherwise its $\ki$-span $W$ has dimension $b<r$; the
+$q^{Nr}$ elements $\sum_ia_i\lambda_i$ with $\deg a_i<N$ lie in a ball of
+radius $O(q^N)$ of $W$, which is covered by $O(q^{Nb})$ balls of any fixed
+radius $\epsilon>0$, so for large $N$ two of them are within $\epsilon$, and
+their difference is a nonzero period of absolute value less than $\epsilon$,
+against discreteness.  Hence $k\Lambda_\phi\otimes_k\ki\to\Ci$ is injective.
+For $0\ne\lambda\in\Lambda_\phi$ we have $E_\phi\lambda\subseteq k\Lambda_\phi$,
+so the ring homomorphism $E_\phi\otimes_k\ki\to\Ci$,
+$x\otimes c\mapsto cx$, is injective after multiplication by $\lambda$; its
+source is therefore a domain, finite over $\ki$, hence a field.
+\end{proof}
+
+\subsection{Anderson generating functions}
+\label{subsec:anderson}
+
+Fix $\phi$ as above, write $e=e_\phi$, $\Lambda=\Lambda_\phi$, and for
+$z\in\Ci$ put
+\[
+  f_z(t)=\sum_{m\ge0}e\bigl(z/\theta^{m+1}\bigr)t^m,\qquad
+  \bG_z=\bigl(f_z^{(1)},\dots,f_z^{(r)}\bigr)^{\mathsf t},\qquad
+  F_j(z)=f_z^{(j)}(\theta)\quad(j\ge1).
+\]
+
+\begin{lemma}
+\label{lem:anderson}
+%
+Let $z\in\Ci$ and $\alpha=e(z)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $j\ge0$ the series $f_z^{(j)}$ converges on $|t|<|\theta|^{q^j}$,
+locally uniformly in $z$; in particular every $f_z^{(j)}$ lies in $\Tate$, and
+for $j\ge1$ it is analytic on a disc of radius larger than $|\theta|$.
+\item $(t-\theta)f_z=\sum_{j=1}^r\kappa_jf_z^{(j)}-\alpha$, and for $j\ge1$
+\begin{equation}\label{eq:rec}
+  \kappa_r^{q^j}f_z^{(r+j)}=(t-\theta^{q^j})f_z^{(j)}+\alpha^{q^j}
+  -\sum_{\ell=1}^{r-1}\kappa_\ell^{q^j}f_z^{(\ell+j)} .
+\end{equation}
+\item For $j\ge1$, $F_j(z)=\sum_{m\ge0}\theta^me(z/\theta^{m+1})^{q^j}$; $F_j$
+is an entire $\Fq$-linear function without linear term,
+$F_j(\theta z)-\theta F_j(z)=e(z)^{q^j}$, and $F_j=F_{\phi,j}$ for $1\le j<r$.
+\item $\sum_{j=1}^r\kappa_jF_j(z)=e(z)-z$.
+\item Put $\bY(z)=(z,F_1(z),\dots,F_{r-1}(z))$.  Then
+$\kbar(\alpha,\bG_z(\theta))=\kbar(\alpha,\bY(z))$; more precisely the passage
+between $\bG_z(\theta)=(F_1(z),\dots,F_r(z))$ and $\bY(z)$ is an invertible
+affine map with coefficients in $\kbar(\alpha)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $z\ne0$, $e(w)=w+O(w^q)$ gives $|e(z/\theta^{m+1})|=|z|q^{-m-1}$ for
+large $m$, so the coefficients of $f_z^{(j)}$ have absolute value
+$|z|^{q^j}q^{-(m+1)q^j}$ for large $m$, uniformly for $z$ in a bounded set.
+
+(b) Since $e(\theta w)=\phi_T(e(w))$,
+\[
+  f_{\theta z}=\sum_{m\ge0}e(z/\theta^m)t^m=\alpha+tf_z,\qquad
+  f_{\theta z}=\sum_{m\ge0}\phi_T\bigl(e(z/\theta^{m+1})\bigr)t^m
+  =\theta f_z+\sum_{j=1}^r\kappa_jf_z^{(j)} .
+\]
+Comparing the two expressions gives the first identity, and twisting it $j$
+times gives \eqref{eq:rec}.
+
+(c) Evaluating the series of $f_z^{(j)}$ at $t=\theta$, inside its disc of
+convergence, gives the formula.  The terms converge locally uniformly in $z$,
+and each is a power series in $z$ whose exponents are powers $q^n$ with $n\ge
+j\ge1$; this gives the first assertions.  The functional equation is
+\[
+  F_j(\theta z)=\sum_{m\ge0}\theta^me(z/\theta^m)^{q^j}
+  =e(z)^{q^j}+\theta\sum_{m\ge0}\theta^me(z/\theta^{m+1})^{q^j}.
+\]
+An entire $\Fq$-linear function $G$ without linear term with
+$G(\theta z)=\theta G(z)$ vanishes, since its coefficient $c_n$ of $z^{q^n}$
+satisfies $c_n\theta^{q^n}=\theta c_n$; hence $F_j=F_{\phi,j}$.
+
+(d) Since $\sum_j\kappa_je(w)^{q^j}=e(\theta w)-\theta e(w)$, the partial sums
+telescope:
+\[
+  \sum_{m=0}^N\theta^m\sum_{j=1}^r\kappa_je(z/\theta^{m+1})^{q^j}
+  =e(z)-\theta^{N+1}e(z/\theta^{N+1}),
+\]
+and the right side tends to $e(z)-z$.
+
+(e) This is (d) solved for $F_r(z)$, using $\kappa_r\ne0$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:change}
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For $b=\sum_\ell b_\ell\tau^\ell\in\End(\phi)$ and $z\in\Ci$,
+$f_{db\cdot z}=\sum_\ell b_\ell f_z^{(\ell)}$, and
+$\bG_{db\cdot z}=M_b(t)\bG_z+P_b\bigl(t,e(z)\bigr)$, where $M_b$ has entries in
+$\kbar[t]$ and $P_b$ is polynomial in $t$ and in the powers $e(z)^{q^i}$,
+with coefficients in $\kbar$.  The same holds for a morphism $b\colon\phi\to\psi$
+of Drinfeld modules over $\kbar$, with $f^\psi_{db\cdot z}=\sum_\ell
+b_\ell(f^\phi_z)^{(\ell)}$.
+\item For $a=\sum_{i=0}^ma_iT^i\in A$,
+$f_{a(\theta)z}=a(t)f_z+R_a\bigl(t;e(z)\bigr)$ with
+\[
+  R_a(t;X)=\sum_{j=0}^{m-1}t^j\sum_{i=j+1}^ma_i\,\phi_{T^{i-1-j}}(X);
+\]
+hence $\bG_{a(\theta)z}=a(t)\bG_z+P_a(t,e(z))$.
+\item Let $z_1,\dots,z_b\in\Ci$ and $w\in\sum_iE_\phi z_i$.  Then $e(w)$ is
+algebraic over $\kbar(e(z_i):i)$, $\bG_w\in\Ci(t)(\bG_{z_i}:i)$, and
+$\bY(w)$ is algebraic over $\kbar\bigl(e(w),e(z_i),\bY(z_i):i\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Fact~\ref{fact:unif}(b), $e(db\cdot w)=b(e(w))$; applied to
+$w=z/\theta^{m+1}$ this gives the first identity coefficientwise.  After
+$j\ge1$ twists every index on the right is at least one, and the indices
+larger than $r$ are removed by repeated use of \eqref{eq:rec}.  The same
+computation applies to a morphism.
+
+(b) By induction on $i$, $f_{\theta^iz}=t^if_z+\sum_{j=0}^{i-1}t^je(\theta^{i-1-j}z)$,
+from $f_{\theta w}=e(w)+tf_w$; and $e(\theta^cz)=\phi_{T^c}(e(z))$.  The map
+$z\mapsto f_z$ is $\Fq$-linear.
+
+(c) Clearing denominators, there are $0\ne a\in A$ and $b_i\in\End(\phi)$ with
+$a(\theta)w=\sum_idb_i\cdot z_i$.  Then $\phi_a(e(w))=\sum_ib_i(e(z_i))$, so
+$e(w)$ is algebraic over $\kbar(e(z_i))$.  By (a), (b) and additivity of
+$z\mapsto\bG_z$,
+\[
+  a(t)\bG_w+P_a\bigl(t,e(w)\bigr)=\sum_i\Bigl(M_{b_i}(t)\bG_{z_i}
+  +P_{b_i}\bigl(t,e(z_i)\bigr)\Bigr),
+\]
+which gives $\bG_w\in\Ci(t)(\bG_{z_i})$, and at $t=\theta$, where
+$a(\theta)\ne0$, it gives $\bG_w(\theta)$ in
+$\kbar(e(w),e(z_i),\bG_{z_i}(\theta))$.  Lemma~\ref{lem:anderson}(e) converts
+this into the statement for $\bY$.
+\end{proof}
+
+By Lemma~\ref{lem:change}(c) applied to periods, for an $E_\phi$-basis
+$\omega_1,\dots,\omega_h$ of $k\Lambda_\phi$ consisting of periods,
+\begin{equation}\label{eq:period-gen}
+  \cP_\phi\subseteq\kbar\bigl(\bY(\omega_1),\dots,\bY(\omega_h)\bigr)^{\rm alg},
+\end{equation}
+so $\trdeg_{\kbar}\cP_\phi\le rh=r^2/s$.
+
+\begin{remark}
+\label{rem:module-points}
+%
+Linear independence over $E_\phi$ in Theorem~\ref{thm:A} is independence for
+the action of endomorphisms through their differentials.  Independence of
+the $u_i$ as points of the module $\phi$, that is $\sum_ib_i(u_i)=0$ with
+$b_i\in\End(\phi)$ only for $b_i=0$, is not sufficient.  For the Carlitz
+module and a nonzero period $\pit$, the numbers $u_i=\theta^{i-1}\pit$,
+$1\le i\le n$, are periods, so $k(u,\eC(u))=k(\pit)$ has transcendence degree
+one; but a relation $\sum_iC_{a_i}(u_i)=0$ with $m=\max_i\deg a_i$ would be a
+polynomial equation for $\pit$ over $k$ with leading coefficient
+$\sum_{\deg a_i=m}\mathrm{lc}(a_i)\theta^{(i-1)q^m}\ne0$, which is impossible
+since $\pit$ is transcendental.
+\end{remark}
+
+\subsection{Galois images}
+\label{subsec:galois}
+
+For a Drinfeld module $\phi$ over a field $K\subset\Ci$ let
+$T_T\phi=\varprojlim_m\phi[T^m]$, with transition maps $\phi_T$, and
+$V=V_T\phi=T_T\phi\otimes_{\OT}\KT$.  The group $G_K$ acts on $T_T\phi$ through
+$\rho_T\colon G_K\to\Aut_{\OT}(T_T\phi)$, and endomorphisms defined over $K$
+act on it commuting with $\rho_T$.  By Fact~\ref{fact:unif}(a) the map
+$\lambda\mapsto(e(\lambda/\theta^m))_{m\ge1}$ identifies $\Lambda\otimes_A\OT$
+with $T_T\phi$, compatibly with endomorphisms, so that by
+Lemma~\ref{lem:endo}(b) $V$ is a free $E_T$-module of rank $h$, where
+$E_T=E_\phi\otimes_k\KT$.  The ring $E_T$ is reduced, since $\KT/\QT$ is
+separable.  We write elements of $T_T\phi$ as sequences $v=(v_m)_{m\ge1}$; then
+$(av)_m=\phi_a(v_m)$ for $a\in A$, and an element of $R\otimes_A\OT$ acts on
+$v_m$ through any representative in $R$ modulo $T^mR$.
+
+\begin{fact}[Pink {\cite[Theorem~0.2]{Pin97}}]
+\label{fact:pink}
+%
+%
+%
+%
+Let $K$ be a field finitely generated over $k$ and $\phi$ a Drinfeld $A$-module
+over $K$ with characteristic map $T\mapsto\theta$, all of whose endomorphisms
+over an algebraic closure of $K$ are defined over $K$.  Then $\rho_T(G_K)$ is
+open in the centralizer of $\End_K(\phi)$ in $\Aut_{\KT}(V_T\phi)$.
+\end{fact}
+
+For $\End=A$ this is also contained in the adelic theorem of Pink and R\"utsche
+\cite[Theorem~0.1]{PR09}, and in rank one it is the theorem of Carlitz and
+Hayes \cite{Car38,Hay74} that the image of $G_k$ on the $T$-adic Tate module of
+the Carlitz module is $\OT^\times$.
+
+\begin{corollary}
+\label{cor:open}
+%
+Let $\phi$ be a Drinfeld module over $\kbar$, and let $K\subset\Ci$ be a field
+finitely generated over $k$ that contains the coefficients of $\phi$ and of an
+$A$-basis of $\End(\phi)$.  Then $\Gamma=\rho_T(G_K)$ is open in
+$\Aut_{E_T}(V)$, there is $b\ge1$ with $(1+t^b\OT)\cdot I\subseteq\Gamma$, and
+the same holds for every finitely generated extension of $K$.  The field $K$
+may have any transcendence degree over $k$.
+\end{corollary}
+
+\begin{proof}
+The centralizer of $\End(\phi)$ in $\Aut_{\KT}(V)$ is $\Aut_{E_T}(V)$, and
+Fact~\ref{fact:pink} applies to $K$ and to every finitely generated extension
+of it.  An open subgroup of $\Aut_{E_T}(V)$ contains every element congruent to
+the identity modulo a high power of $t$ on $T_T\phi$, in particular the scalars
+$1+t^bc$, $c\in\OT$, for large $b$.
+\end{proof}
+
+\subsection{The Frobenius incidence formula}
+\label{subsec:incidence}
+
+We use the following theorem from \cite{Bak26a}, in the case of the projective
+line.  We recall the setting of \cite[Section~4.1]{Bak26a}, where the curve
+variable is written $T$; we write it $t$.
+
+Let $\mathbb F$ be a finite field with $Q$ elements and $C/\mathbb F$ a smooth
+projective geometrically integral curve with full constant field $\mathbb F$;
+fix an embedding of $\mathbb F(C)$ into $\Ci$, and let $a$ be the
+corresponding point of $C$, which is generic over $\mathbb F$, with backward
+orbit $a_i=a^{1/Q^i}$, $i\ge0$.  For a complete field $M\supseteq\mathbb F$ let
+$\cG_M(C)$ be the completion of $M(C)$ for the constant-curve Gauss norm; the
+coefficient twist $\sigma$ fixes $\mathbb F(C)$ and acts on $M$ by the $Q$-th
+power.  An observation, flattened into a column, satisfies
+\begin{equation}\label{eq:P7-system}
+  g=\Phi(x,t)^{-1}\sigma g,\qquad \sigma g=\Phi(x,t)g,
+\end{equation}
+where at the marked tuple $x=\xi$ the matrices are rational over the field of
+the coefficient data; affine equations are allowed by appending the constant
+coordinate $1$, and direct sums of solution columns are allowed.  The marking
+is \emph{good} for \eqref{eq:P7-system} at $\xi$ if $\Phi(\xi,t)$ and
+$\Phi(\xi,t)^{-1}$ are regular at every $a_i$, $i\ge0$.  For a closed subset
+$X_0$ of the space of tuples, a \emph{regular parameter presentation} of the
+branch on $X_0$ consists of rational matrices $\Phi^{\pm1}(x,t)$ on $X_0$ with a
+common denominator $Q_0(x,t)$ such that $Q_0(\xi,a_i)\ne0$ and $\Phi(\xi,a_i)$ is
+invertible for every $i\ge0$ \cite[Definition~4.1]{Bak26a}.  The branch $g$ is
+a solution in the Gauss field, evaluated at the marking by the local Frobenius
+continuation of \cite[Section~4.3]{Bak26a}: a rational seed for $g$, with its
+coefficients made free parameters, converges under the iteration
+$g\mapsto\Phi^{-1}\sigma g$ on a neighbourhood of the marking; as the parameters
+vary, $g_x$ denotes the branch so obtained.
+
+\begin{citedthm}[the Frobenius incidence formula]
+Assume the marking is good.  Let $\xi$ be a finite numerical tuple containing
+the coordinates of the marking, all the coefficient data in
+\eqref{eq:P7-system}, any finite list of additional numerical parameters, and
+the observation $y=g_\xi(a)$.  Let $X$ be the locus of $\xi$ over $\mathbb F$,
+and put $m=\dim X$ and $D=\trdeg_{\Ci(C)}\Ci(C)(g_\xi)$.  Let $X_a$ be the
+fixed-marking fibre of $X$.  On a neighbourhood of $\xi$ in $X_a$ put
+$E(x)=y(x)-g_x(a)$ and $\cI=\{x\in X_a^{\rm an}:E(x)=0\}$.  Then every local
+irreducible component of $\cI$ through $\xi$ has dimension $m-1-D$; in
+particular, with $p_0=\dim_\xi\cI$,
+\begin{equation}\label{eq:P7-main}
+  m=1+D+p_0 .
+\end{equation}
+If $X_0$ is an algebraic locus over $\mathbb F$ containing the point, with a
+regular parameter presentation of the branch, then
+\begin{equation}\label{eq:P7-ineq}
+  \dim X_0\ \ge\ 1+D+\dim_\xi\{x\in(X_0)_a^{\rm an}:E(x)=0\} .
+\end{equation}
+\end{citedthm}
+
+These are \cite[(4.2) and (4.3)]{Bak26a}.  We use the theorem only for
+$\mathbb F=\Fq$, $C=\PP^1$ with affine coordinate $t$, the embedding
+$\Fq(t)\to\Ci$, $t\mapsto\theta$, and the marking $a=\theta$, so that
+$a_i=\theta^{1/q^i}$; this is the setting of \cite[Theorem~5.1]{Bak26a}.  By
+the remark in Section~\ref{subsec:notation}, $D$ may be computed in
+$\LL\subset\Ci((t))$.
+
+%
+\section{Bounded division over finitely generated fields}
+\label{sec:northcott}
+
+Throughout this section $K$ is a field finitely generated over $\Fq$, of any
+transcendence degree.  Choose a transcendence basis $Z_1,\dots,Z_N$ of
+$K/\Fq$ and put $K_b=\Fq(Z_1,\dots,Z_N)$; the extension $K/K_b$ is finite, and
+need not be separable.  Let $\cV$ be the set of discrete valuations of $K_b$
+attached to the irreducible hypersurfaces of $\Aff^N_{\Fq}$ and to the
+hyperplane at infinity, each normalized to have value group $\mathbb Z$, and
+fix for every $v\in\cV$ an extension $|\cdot|_v$ of $\exp(-v)$ to an algebraic
+closure $\overline{K_b}$.  For $x\in\overline{K_b}$ put
+$h_v(x)=\log^+|x|_v$.  By the \emph{conjugates} of $x\in K$ we mean the images
+$\iota(x)$ under the $K_b$-embeddings $\iota\colon K\to\overline{K_b}$.
+
+\begin{lemma}
+\label{lem:northcott}
+%
+%
+Let $S\subset\cV$ be finite and $c_v\ge0$ for $v\in S$.  The set of $y\in K$
+all of whose conjugates satisfy $h_v\le c_v$ for $v\in S$ and $h_v=0$ for
+$v\notin S$ is finite.
+\end{lemma}
+
+\begin{proof}
+The monic minimal polynomial of such a $y$ over $K_b$ has degree at most
+$n_0=[K:K_b]$, and its coefficients are symmetric functions of the conjugates
+counted with their inseparable multiplicities.  Each coefficient $a\in K_b$
+therefore satisfies $v(a)\ge-n_0c_v$ for $v\in S$ and $v(a)\ge0$ for
+$v\notin S$.  The affine conditions show that $a\prod_PP^{\lceil
+n_0c_{v_P}\rceil}$ is a polynomial, the product running over the affine
+hypersurfaces $P$ in $S$, and the condition at infinity bounds its total
+degree.  As $\Fq$ is finite there are finitely many such $a$, hence finitely
+many minimal polynomials and finitely many $y$.
+\end{proof}
+
+\begin{lemma}[bounded division]
+\label{lem:division}
+%
+Let $\phi$ be a Drinfeld $A$-module of rank $r$ whose coefficients lie in $K$,
+put $Q=q^r$, and fix $\beta_1,\dots,\beta_M\in K$ and $b\ge0$.  Then the set of
+$y\in K$ for which there are $m\ge1$ and $d_{\ell j}\in\Fq$ with
+\begin{equation}\label{eq:division}
+  \phi_{T^m}(y)=\sum_{\ell=1}^M\sum_{j=0}^{m-1}d_{\ell j}\,
+  \phi_{T^{j+b}}(\beta_\ell)
+\end{equation}
+is finite.
+\end{lemma}
+
+\begin{proof}
+For a conjugate $\iota$ write $\phi^\iota$ for the module with conjugate
+coefficients.  For every $v\in\cV$ there is $C_v\ge0$ with
+\begin{equation}\label{eq:local-height}
+  \bigl|h_v(\phi^\iota_T(x))-Q\,h_v(x)\bigr|\le C_v
+  \qquad(x\in\overline{K_b},\ \text{all }\iota):
+\end{equation}
+for $|x|_v$ large the term of degree $Q$ dominates, on the complementary
+bounded range both quantities are bounded, and there are finitely many
+$\iota$.  Moreover $C_v=0$ outside a finite set $S\subset\cV$, namely where all
+conjugate coefficients are integral and the leading one is a unit; enlarge
+$S$ so that every conjugate of every $\beta_\ell$ is integral outside $S$.
+Iterating \eqref{eq:local-height},
+\[
+  \bigl|h_v(\phi^\iota_{T^m}(x))-Q^mh_v(x)\bigr|\le C_v\frac{Q^m-1}{Q-1}.
+\]
+The terms on the right of \eqref{eq:division} have index $j+b\le m-1+b$, so by
+the ultrametric inequality the conjugates of the right side have $h_v$ at most
+$C'_vQ^m$, with $C'_v$ independent of $m$ and of the digits $d_{\ell j}$.
+Hence every conjugate of $y$ satisfies $h_v(\iota y)\le C''_v$, independently
+of $m$.  For $v\notin S$ the right side is integral, and an element $x$ with
+$|x|_v>1$ has $|\phi^\iota_{T^m}(x)|_v=|x|_v^{Q^m}>1$; so $h_v(\iota y)=0$.
+Lemma~\ref{lem:northcott} concludes.
+\end{proof}
+
+No height theory over global fields is used, and the argument does not reduce
+a transcendental $y$ to an algebraic one.
+
+%
+\section{Kummer theory at the prime \texorpdfstring{$T$}{T} and the functional rank}
+\label{sec:functional}
+
+Throughout this section $\phi$ is a Drinfeld module of rank $r$ over $\kbar$,
+$R=\End(\phi)$, $E=E_\phi$, $s=[E:k]$, $h=r/s$, $V_0=T_T\phi$, $V=V_T\phi$ and
+$E_T=E\otimes_k\KT$, so that $V\cong E_T^h$ (Section~\ref{subsec:galois}).  We
+fix an $A$-basis $b_1,\dots,b_s$ of $R$ and put $R_T=R\otimes_A\OT$, a free
+$\OT$-module with basis $b_1,\dots,b_s$.
+
+\subsection{The Kummer lemma}
+
+\begin{lemma}
+\label{lem:kummer}
+%
+%
+Let $K\subset\Ci$ be finitely generated over $k$ and contain the coefficients
+of $\phi$ and of $b_1,\dots,b_s$, and let $\alpha_1,\dots,\alpha_d\in K$ satisfy
+\begin{equation}\label{eq:R-indep}
+  \sum_ic_i(\alpha_i)=0,\ c_i\in R\quad\Longrightarrow\quad c_i=0
+  \text{ for all }i .
+\end{equation}
+Choose $x_{i,m}\in K^{\rm sep}$ with $\phi_{T^m}(x_{i,m})=\alpha_i$ and
+$\phi_T(x_{i,m+1})=x_{i,m}$, and for $\gamma\in G_K$ put
+$c_i(\gamma)=(\gamma x_{i,m}-x_{i,m})_{m\ge1}\in V_0$ and
+$c(\gamma)=(c_i(\gamma))_i\in V_0^d$.  Then
+$W=c(\ker\rho_T)$ contains an open $\OT$-lattice of $V^d$.
+\end{lemma}
+
+The division points are separable over $K$ because the derivative of
+$\phi_{T^m}$ is $\theta^m\ne0$.
+
+\begin{proof}
+Let $\Gamma=\rho_T(G_K)$, open in $\Aut_{E_T}(V)$ by Corollary~\ref{cor:open}.
+The map $c$ is a continuous cocycle, $c(\gamma\eta)=c(\gamma)+\rho_T(\gamma)c(\eta)$,
+and its restriction to $\ker\rho_T$ is a homomorphism.  For $\eta\in\ker\rho_T$
+one has $c(\gamma\eta\gamma^{-1})=\rho_T(\gamma)c(\eta)$, so $W$ is a
+$\Gamma$-stable subgroup.
+
+\emph{Step 1: a deficient span gives a relation.}  Let $S$ be the $\KT$-span of
+$W$ in $V^d$.  For $X\in\cD=\End_{E_T}(V)$ the element $1+t^NX$ lies in $\Gamma$
+for large $N$, so $(1+t^NX)S\subseteq S$ and $XS\subseteq S$.  Suppose
+$S\ne V^d$.  Choose a nonzero $k$-linear map $l\colon E\to k$; the pairing
+$(x,y)\mapsto l(xy)$ on $E$ is nondegenerate, since for $x\ne0$ one may take
+$y=x^{-1}z$ with $l(z)\ne0$, and so is its extension $l_T(xy)$ to $E_T$.
+Writing elements of $V^d$ as matrices $Z=(Z_{ji})\in M_{h,d}(E_T)$, a nonzero
+$\KT$-linear form vanishing on $S$ has the shape
+$Z\mapsto\sum_{j,i}l_T(c_{ji}Z_{ji})$ with $(c_{ji})\ne0$.  Choose $j_0$ with
+$(c_{j_0i})_i\ne0$ and apply the form to $xe_{j_0j}Z\in S$, where $e_{j_0j}$ is a
+matrix unit and $x\in E_T$: this gives $l_T\bigl(x\sum_ic_{j_0i}Z_{ji}\bigr)=0$
+for all $x$, hence $\sum_ic_{j_0i}Z_{ji}=0$ for all $j$.  With
+$a_i=c_{j_0i}$ we obtain $a_i\in E_T$, not all zero, with
+\begin{equation}\label{eq:annihilator}
+  \sum_ia_iw_i=0\qquad\text{for every }(w_i)_i\in W .
+\end{equation}
+Multiplying by a power of $t$ we may assume $a_i\in R_T$.  No trace form is used,
+so this step applies when $E/k$ is inseparable.
+
+\emph{Step 2: a central element converts the relation into divisibility.}
+Since endomorphisms commute with $\Gamma$, $z=\sum_ia_ic_i$ is a cocycle; by
+\eqref{eq:annihilator} it vanishes on $\ker\rho_T$ and so factors through
+$\Gamma$.  Let $g_0=(1+t^b)I\in\Gamma$ (Corollary~\ref{cor:open}).  Comparing
+$z(g_0g)$ and $z(gg_0)$ for $g\in\Gamma$ gives
+\begin{equation}\label{eq:sah}
+  t^bz(g)=(g-1)z(g_0).
+\end{equation}
+Write $a_i=\sum_\ell p_{i\ell}(t)b_\ell$ with $p_{i\ell}\in\OT$, and let
+$a_{i,m}=\sum_\ell P_{i\ell,m}(T)b_\ell\in R$, where $P_{i\ell,m}$ is the
+truncation of $p_{i\ell}$ in degrees less than $m$.  Then $a_{i,m}$ acts on
+$\phi[T^m]$ as $a_i$ does.  Let $\zeta_m\in\phi[T^m]$ be the $m$-th component of
+$z(g_0)$.  The $m$-th component of \eqref{eq:sah} for $g=\rho_T(\gamma)$ says
+that
+\[
+  y_m=\phi_{T^b}\Bigl(\sum_ia_{i,m}(x_{i,m})\Bigr)-\zeta_m
+\]
+is fixed by $G_K$, so $y_m\in K$, and applying $\phi_{T^m}$,
+\begin{equation}\label{eq:ym}
+  \phi_{T^m}(y_m)=\phi_{T^b}\Bigl(\sum_ia_{i,m}(\alpha_i)\Bigr)
+  =\sum_{i,\ell}\sum_{j<m}d_{i\ell j}\,\phi_{T^{j+b}}\bigl(b_\ell(\alpha_i)\bigr),
+\end{equation}
+where $d_{i\ell j}\in\Fq$ are the coefficients of $P_{i\ell,m}$.
+
+\emph{Step 3: bounded division.}  The right side of \eqref{eq:ym} has the form
+\eqref{eq:division} with the fixed elements $\beta=b_\ell(\alpha_i)$ of $K$.
+By Lemma~\ref{lem:division} the $y_m$ take finitely many values.
+
+\emph{Step 4: contradiction.}  Choose $i$ with $a_i\ne0$ and let $c$ be the
+$t$-adic order of $a_i$ in $R_T$.  Choose $c<m'<m''$ with $y_{m'}=y_{m''}$.
+Applying \eqref{eq:ym} at the two indices and subtracting
+$\phi_{T^{m''-m'}}$ of the first from the second gives
+$\sum_i\bigl[T^b\bigl(a_{i,m''}-T^{m''-m'}a_{i,m'}\bigr)\bigr](\alpha_i)=0$, so by
+\eqref{eq:R-indep}, and since $R$ has no $A$-torsion,
+$a_{i,m''}=T^{m''-m'}a_{i,m'}$ for every $i$.  But for our $i$ both truncations
+have $t$-adic order exactly $c$, while the right side has order
+$c+m''-m'>c$.  This contradiction shows $S=V^d$.
+
+\emph{Step 5: an open lattice.}  Choose a $\KT$-basis $w_1,\dots,w_{rd}$ of
+$V^d$ inside $W$.  For $c\in\OT$, $(1+t^bc)I\in\Gamma$, so
+$t^bcw_j=(1+t^bc)w_j-w_j\in W$.  Hence $\sum_jt^b\OT w_j\subseteq W$, an open
+lattice.
+\end{proof}
+
+For $r=1$ the input of Corollary~\ref{cor:open} is the theorem of Carlitz and
+Hayes, and Lemma~\ref{lem:kummer} is elementary.
+
+\subsection{Taylor coefficients as division towers}
+
+Choose an $A$-basis $\lambda_1,\dots,\lambda_r$ of $\Lambda$ and put
+$U(t)=(\bG_{\lambda_1}(t)\ \cdots\ \bG_{\lambda_r}(t))$, an $r\times r$ matrix
+with entries in $\Tate$.  We write $\rho_T(\gamma)\in\GL_r(\OT)$ for the matrix
+of $\gamma$ in the basis of $T_T\phi$ attached to $\lambda_1,\dots,\lambda_r$.
+
+\begin{lemma}
+\label{lem:tower}
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $U(0)=\bigl(e(\lambda_j/\theta)^{q^i}\bigr)_{1\le i,j\le r}$ is invertible,
+so $U\in\GL_r(\Ci[[t]])$ and $\det U$ is a unit of $\LL$.
+\item Let $K\subset\Ci$ contain the coefficients of $\phi$, let $\nu\in\Ci$ with
+$e(\nu)\in K$, and put $\bG=\bG_\nu$.  All Taylor coefficients at $t=0$ of the
+entries of $U$ and $\bG$ lie in $K^{\rm sep}$, and for $\gamma\in G_K$, acting
+on coefficients,
+\[
+  \gamma U=U\rho_T(\gamma),\qquad \gamma\bG=\bG+U\,c_\nu(\gamma),
+\]
+where $c_\nu$ is the cocycle of Lemma~\ref{lem:kummer} for the tower
+$x_m=e(\nu/\theta^m)$, written in the basis attached to the $\lambda_j$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The points $e(\lambda_j/\theta)$ form an $\Fq$-basis of $\phi[T]$.  If the
+rows of the Moore matrix were dependent, taking a $q$-th root of a row
+relation would give a nonzero additive polynomial of degree at most $q^{r-1}$
+vanishing on the $q^r$ elements of $\phi[T]$.
+
+(b) The coefficient of $t^m$ in $f_\lambda$ is $e(\lambda/\theta^{m+1})$, the
+$(m+1)$-st term of the tower of $\lambda$ in $T_T\phi$.  For
+$\lambda=\sum_ja_j(\theta)\lambda_j$ with $a_j\in A$, Lemma~\ref{lem:change}(b)
+gives $f_\lambda=\sum_ja_j(t)f_{\lambda_j}$, since $e(\lambda_j)=0$; and an
+element $a=\sum_ic_it^i$ of $\OT$ acts on a tower $(v_m)$ by
+$(av)_m=\sum_{i<m}c_iv_{m-i}$, which is the convolution of generating series.
+Hence the action of $\gamma$ on the coefficients of $f_{\lambda_j}$ is the
+matrix $\rho_T(\gamma)$ acting on generating series, and the twists, which fix
+the digits in $\Fq$, commute with it.  For $\nu$, the two towers
+$(\gamma x_m)_m$ and $(x_m)_m$ above $e(\nu)$ differ by the torsion tower
+$c_\nu(\gamma)$, whose generating series is $\sum_jc_{\nu,j}(\gamma)(t)f_{\lambda_j}$.
+\end{proof}
+
+These are identities of formal power series with coefficients in
+$K^{\rm sep}$; no continuity of the Galois action for the $\infty$-adic
+topology is used.
+
+\subsection{Descent of functional relations}
+
+\begin{lemma}
+\label{lem:descent-coef}
+%
+Let $Y$ be a finite tuple of power series in $t$ whose coefficients lie in
+$K^{\rm sep}$, for a field $K\subset\Ci$.  For every finite set of monomials in
+$t$ and the entries of $Y$, the $\Ci$-vector space of linear relations among
+them is spanned by relations with coefficients in $K^{\rm sep}$.  In
+particular, if the entries of $Y$ are algebraically dependent over $\Ci(t)$,
+there is a nonzero polynomial relation among them whose coefficients lie in
+$K'[t]$ for a finite separable extension $K'$ of $K$ inside $K^{\rm sep}$.
+\end{lemma}
+
+\begin{proof}
+The coefficients of an unknown relation supported on the given monomials
+satisfy a homogeneous system of linear equations, one for each power of $t$,
+with entries in $K^{\rm sep}$.  The number of unknowns is finite, so finitely
+many equations span the row space, and the solution space over $\Ci$ is the
+extension of scalars of the solution space over $K^{\rm sep}$.  A polynomial
+relation over $\Ci(t)$ becomes one over $\Ci[t]$ after clearing denominators.
+\end{proof}
+
+\subsection{The functional rank theorem}
+
+\begin{theorem}
+\label{thm:F-rank}
+%
+%
+For all $z_1,\dots,z_b\in\Ci$, inside $\LL$,
+\[
+  \trdeg_{\Ci(t)}\Ci(t)\bigl(\bG_{z_1},\dots,\bG_{z_b}\bigr)
+  =r\,\dim_E\sum_{i=1}^bEz_i .
+\]
+In particular, if $z_1,\dots,z_b$ are linearly independent over $E$, the $rb$
+functions $f_{z_i}^{(j)}$, $1\le i\le b$, $1\le j\le r$, are algebraically
+independent over $\Ci(t)$.
+\end{theorem}
+
+The field $\Ci(t)(\bG_{z_i})$ lies in $\LL$, which is contained in $\Ci((t))$
+and in the Gauss field $\cG$; the transcendence degree is the same in both.
+
+\begin{proof}
+Let $B=\sum_iEz_i$.  By Lemma~\ref{lem:change}(c) the field
+$\Ci(t)(\bG_{z_i}:i)$ depends only on $B$ and is generated by the entries of
+$\bG_w$ for $w$ in an $E$-basis of $B$; this gives the upper bound.
+
+For the lower bound choose periods $\omega_1,\dots,\omega_c$ forming an
+$E$-basis of $B\cap k\Lambda$, complete them to an $E$-basis
+$\omega_1,\dots,\omega_h$ of $k\Lambda$ by periods, and choose
+$\nu_1,\dots,\nu_d\in B$ whose images form an $E$-basis of $B/(B\cap k\Lambda)$.
+Then $\omega_1,\dots,\omega_c,\nu_1,\dots,\nu_d$ is an $E$-basis of $B$, and it
+suffices to show that the entries of
+\[
+  U_\omega=(\bG_{\omega_1}\ \cdots\ \bG_{\omega_h}),\qquad
+  H=(\bG_{\nu_1}\ \cdots\ \bG_{\nu_d})
+\]
+are $r(h+d)$ algebraically independent functions over $\Ci(t)$.
+
+Put $\alpha_i=e(\nu_i)$.  These satisfy \eqref{eq:R-indep}: a relation
+$\sum_ic_i(\alpha_i)=0$ gives $e(\sum_idc_i\cdot\nu_i)=0$, so
+$\sum_idc_i\cdot\nu_i\in\Lambda$, and independence modulo $k\Lambda$ forces
+$c_i=0$.  Let $K\subset\Ci$ be finitely generated over $k$ and contain the
+$\alpha_i$ and the coefficients of $\phi$ and of an $A$-basis of $R$.  Write
+$\omega_a=\sum_jc_{ja}(\theta)\lambda_j$ with $c_{ja}\in A$; by
+Lemma~\ref{lem:change}(b), $U_\omega=UC$ with $C=(c_{ja}(t))$, and in
+$V=V_T\phi$ the columns of $C$ form an $E_T$-basis.
+
+Suppose $P(t,U_\omega,H)=0$ for a nonzero polynomial $P$ over $\Ci(t)$.  By
+Lemmas~\ref{lem:tower}(b) and~\ref{lem:descent-coef} we may assume that the
+coefficients of $P$ lie in $K'[t]$ for a finite separable extension $K'$ of
+$K$; replace $K$ by $K'$, which keeps Corollary~\ref{cor:open} and
+Lemma~\ref{lem:kummer} available.  Every $\gamma\in G_K$ then fixes the
+coefficients of $P$.
+
+\emph{The point block.}  For $\gamma\in\ker\rho_T$, Lemma~\ref{lem:tower}(b)
+gives $P(t,U_\omega,H+Uc(\gamma))=0$.  By Lemma~\ref{lem:kummer} the
+$c(\gamma)$ contain an open lattice of $M_{r,d}(\KT)$, which contains
+$t^NM_{r,d}(\OT)$ for some $N$, a product of infinite sets in the matrix
+coordinates; repeated use of the one-variable zero bound shows that a
+polynomial over $\Ci((t))$ vanishing on it vanishes identically.  Hence
+$P(t,U_\omega,H+UZ)=0$ as a polynomial in a matrix of indeterminates $Z$, and
+since $U$ is invertible, $P(t,U_\omega,Z)=0$ identically in $Z$.  Writing
+$P(t,X,Z)=\sum_\beta P_\beta(t,X)Z^\beta$, some $P_\beta\ne0$ satisfies
+$P_\beta(t,U_\omega)=0$.
+
+\emph{The period block.}  The map $\End_{E_T}(V)\to V^h$, $X\mapsto XC$, is a
+$\KT$-linear isomorphism, since an $E_T$-linear map is determined by its values
+on an $E_T$-basis; both sides have dimension $sh^2=rh$ over $\KT$, the number of
+entries of $U_\omega$.  For $\gamma\in G_K$, Lemma~\ref{lem:tower}(b) gives
+$P_\beta(t,U\rho_T(\gamma)C)=0$.  Since $\rho_T(G_K)$ is open in
+$\Aut_{E_T}(V)$, the matrices $\rho_T(\gamma)C$ fill an open subset of
+$V^h=M_{r,h}(\KT)$, so the polynomial $Y\mapsto P_\beta(t,UY)$ vanishes
+identically, and so does $P_\beta$, because $U$ is invertible.  This
+contradiction proves the lower bound.
+\end{proof}
+
+\begin{remark}
+\label{rem:F-rank-r1}
+%
+For $r=1$, Theorem~\ref{thm:F-rank} is the statement that the Anderson
+generating functions of arguments linearly independent over $k$ are
+algebraically independent over $\Ci(t)$, which is
+\cite[Proposition~5.2(b)]{Bak26a}, proved there by a difference-algebra
+argument.  The proof above is a different one, by Kummer theory at $T$.  Its
+new content is the case $r\ge2$.
+\end{remark}
+
+%
+\section{From functions to numbers}
+\label{sec:numbers}
+
+We keep the notation of Section~\ref{sec:functional}.
+
+\subsection{The shifted system}
+
+Let $z_1,\dots,z_b\in\Ci$, $\alpha_i=e(z_i)$, and form the column
+\[
+  \fg(t)=\bigl(1,\bG_{z_1}(t)^{\mathsf t},\dots,\bG_{z_b}(t)^{\mathsf t}
+  \bigr)^{\mathsf t}.
+\]
+By \eqref{eq:rec} with $j=1$ it satisfies $\sigma\fg=\cA(t)\fg$, where $\cA$ is
+block diagonal: the first coordinate is fixed, and on the block of $z_i$, with
+coordinates $G_1,\dots,G_r$, the first $r-1$ rows are the shifts
+$\sigma G_\ell=G_{\ell+1}$ and the last row is
+\begin{equation}\label{eq:last-row}
+  \sigma G_r=\kappa_r^{-q}\Bigl((t-\theta^q)G_1
+  -\sum_{\ell=1}^{r-1}\kappa_\ell^qG_{\ell+1}+\alpha_i^q\Bigr).
+\end{equation}
+
+\begin{proposition}
+\label{prop:system}
+%
+%
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The entries of $\cA$ are polynomials in $t$ with coefficients in
+$\kbar(\alpha_1,\dots,\alpha_b)$, the determinant of the linear part of each
+block is $(-1)^{r-1}\kappa_r^{-q}(t-\theta^q)$, and $\det\cA$ is their product.
+Both $\cA$ and $\cA^{-1}$ are regular and invertible at every
+$\theta^{1/q^N}$, $N\ge0$; so the marking $\theta$ is good.
+\item The entries of $\fg$ lie in $\Tate$, so $\fg$ lies in the Gauss field,
+and the value at the marking of the branch defined by the local Frobenius
+continuation is the ordinary value $\fg(\theta)$.
+\item On the locus $X$ over $\Fq$ of the tuple
+$\xi=(\theta,\kappa_1,\dots,\kappa_r,\alpha_1,\dots,\alpha_b,\bG_{z_1}(\theta),
+\dots,\bG_{z_b}(\theta))$, the matrices $\cA^{\pm1}$, with $\theta,\kappa,\alpha$
+replaced by the corresponding coordinates, form a regular parameter
+presentation of the branch.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The linear part of a block is a companion matrix whose last row is
+\[
+  \kappa_r^{-q}\bigl(t-\theta^q,-\kappa_1^q,\dots,-\kappa_{r-1}^q\bigr),
+\]
+so its determinant is $(-1)^{r-1}\kappa_r^{-q}(t-\theta^q)$.  The entries of $\cA^{-1}$
+lie in $\kbar(\alpha)[t,(t-\theta^q)^{-1}]$, and $\theta^{1/q^N}\ne\theta^q$
+because $\theta$ is transcendental over $\Fq$.
+
+(b) The first assertion is Lemma~\ref{lem:anderson}(a).  Put $R_0=|\theta|$ and
+write $\|\cdot\|$ for the supremum norm on the closed disc $|t|\le R_0$; for a
+power series $h$ converging there, $\|\sigma^jh\|\le\|h\|^{q^j}$, since $R_0\ge1$.
+The entries of $\fg$ converge on a larger disc, and so do those of
+$\cB=\cA^{-1}$ and of all $\sigma^j\cB$, whose only poles are at
+$\theta^{q^{j+1}}$.  Let $M_0=\max(1,\|\cB\|)$ and choose a polynomial
+truncation $H$ of $\fg$, with first coordinate $1$, such that
+$\delta=\|\fg-H\|<M_0^{-1/(q-1)}$.  From $\fg=\cB\,\sigma\fg$,
+\[
+  \fg-\cB\,\sigma\cB\cdots\sigma^{N-1}\cB\,\sigma^NH
+  =\cB\,\sigma\cB\cdots\sigma^{N-1}\cB\,\sigma^N(\fg-H),
+\]
+whose norm is at most $M_0^{(q^N-1)/(q-1)}\delta^{q^N}\to0$.  So the iteration
+started at the rational seed $H$ converges to $\fg$ uniformly on the disc of
+radius $|\theta|$, which contains every $\theta^{1/q^N}$, and the branch value
+at $\theta$ is $\fg(\theta)$.  The finitely many coefficients of $H$ are
+division points $e(z_i/\theta^m)$, separable algebraic over
+$\kbar(\alpha)$; if they are carried as parameters they change neither
+transcendence degrees nor local dimensions.
+
+(c) The entries of $\cA^{\pm1}$ are rational in the coordinates, with common
+denominator a power of $\kappa_r$ times a power of $t-x_0^q$, where $x_0$ is the
+marking coordinate; at $(\xi,\theta^{1/q^N})$ it does not vanish, and
+$\cA(\xi,\theta^{1/q^N})$ is invertible by (a).
+\end{proof}
+
+The choice of the twisted functions $f^{(1)},\dots,f^{(r)}$ rather than
+$f,\dots,f^{(r-1)}$ is what makes the marking good: the unshifted system has
+determinant proportional to $t-\theta$, which vanishes at the marking.
+
+\subsection{The exact formula}
+
+\begin{theorem}
+\label{thm:exact}
+%
+%
+%
+Let $z_1,\dots,z_b\in\Ci$ be linearly independent over $E$, and let $\xi$ and
+$X$ be as in Proposition~\ref{prop:system}(c).  Let $p(z)$ be the local
+dimension at $\xi$ of the incidence set $\cI$ of Theorem~A of
+\cite{Bak26a} for the system $\sigma\fg=\cA\fg$.  Then
+\[
+  \trdeg_kk\bigl(z_i,e(z_i),F_j(z_i):1\le i\le b,\ 1\le j<r\bigr)=rb+p(z).
+\]
+In particular the left side is at least $rb$.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:system} the theorem of \cite{Bak26a} applies.  Its
+functional degree is
+\[
+  D=\trdeg_{\Ci(t)}\Ci(t)(\fg)
+  =\trdeg_{\Ci(t)}\Ci(t)(\bG_{z_1},\dots,\bG_{z_b})=rb
+\]
+by Theorem~\ref{thm:F-rank}.  Since $\theta$ is transcendental over $\Fq$ and
+the $\kappa_\ell$ are algebraic over $k$,
+\[
+  m=\dim X=1+\trdeg_kk\bigl(\alpha,\bG_{z_i}(\theta):i\bigr)
+  =1+\trdeg_kk\bigl(\alpha,\bY(z_i):i\bigr),
+\]
+the last step by Lemma~\ref{lem:anderson}(e).  Formula \eqref{eq:P7-main}
+gives $m=1+rb+p(z)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:unframed}
+%
+For all $u_1,\dots,u_n\in\Ci$,
+\[
+  \trdeg_kk\bigl(u,e(u),F_j(u_i):i,j\bigr)\ge r\,\ell_\phi(u),\qquad
+  \trdeg_kk\bigl(u,e(u)\bigr)\ge\ell_\phi(u).
+\]
+\end{corollary}
+
+\begin{proof}
+Choose a subtuple $z$ of $u$ forming an $E$-basis of $\sum_iEu_i$, so that
+$z$ has $b=\ell_\phi(u)$ entries.  The field on the left of the first
+inequality contains the field of Theorem~\ref{thm:exact} for $z$.  Forgetting
+the $(r-1)b$ quasi-logarithms $F_j(z_i)$ lowers the transcendence degree by at
+most $(r-1)b$, so $\trdeg_kk(z,e(z))\ge b$, and $k(u,e(u))$ contains $k(z,e(z))$.
+\end{proof}
+
+This deduction uses the functional rank of the list $z$ itself; no period
+matrix that is not observed is inserted.
+
+\begin{proposition}
+\label{prop:periods}
+%
+Let $\omega_1,\dots,\omega_h$ be periods forming an $E$-basis of $k\Lambda$.
+Then $\cP_\phi$ is generated over $\kbar$ by the coordinates of
+$\bY(\omega_1),\dots,\bY(\omega_h)$, and these $rh=r^2/s$ numbers are
+algebraically independent over $\kbar$.  In particular $\trdeg_{\kbar}\cP_\phi=r^2/s$.
+\end{proposition}
+
+\begin{proof}
+For a period $w$, the identity in the proof of Lemma~\ref{lem:change}(c), with
+all exponentials equal to zero and $P_a(t,0)=P_b(t,0)=0$, expresses
+$\bG_w(\theta)$ as a $\kbar$-linear combination of the $\bG_{\omega_a}(\theta)$;
+with Lemma~\ref{lem:anderson}(e) this gives the equality of fields.
+Theorem~\ref{thm:exact} for $z=(\omega_1,\dots,\omega_h)$ gives transcendence
+degree at least $rh$ for a field generated over $\kbar$ by $rh$ elements.
+\end{proof}
+
+For a single Drinfeld module whose endomorphism field is separable over $k$,
+Proposition~\ref{prop:periods} is a theorem of Chang and Papanikolas
+\cite{CP12}; the proof here does not use it, and does not assume $E/k$
+separable.
+
+%
+\section{Proofs of Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:C}}
+\label{sec:main}
+
+\subsection{Theorem~\ref{thm:A}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+%
+Part (i) is Proposition~\ref{prop:periods} and part (ii) is
+Corollary~\ref{cor:unframed}.  For (iii) and (iv), let $u=(u_1,\dots,u_n)$,
+choose a subtuple $\nu_1,\dots,\nu_d$ of $u$ whose images form an $E$-basis of
+$(k\Lambda+\sum_iEu_i)/k\Lambda$, so that $d=d_\phi(u)$, and choose periods
+$\omega_1,\dots,\omega_h$ forming an $E$-basis of $k\Lambda$.  The list
+$\omega_1,\dots,\omega_h,\nu_1,\dots,\nu_d$ is linearly independent over $E$,
+so by Theorem~\ref{thm:exact} and Proposition~\ref{prop:periods}
+\[
+  \trdeg_kk\bigl(\cP_\phi,\nu,e(\nu),F_j(\nu_i):i,j\bigr)\ge r(h+d).
+\]
+Forgetting the $(r-1)d$ quasi-logarithms at the $\nu_i$, and none of the
+quasi-periods, gives
+\[
+  \trdeg_kk\bigl(\cP_\phi,\nu,e(\nu)\bigr)\ge rh+d .
+\]
+The fields in
+(iii) and (iv) contain these, which proves the two bounds.  If the $u_i$ are
+linearly independent over $E$ and $U=\sum_iEu_i$, then
+\[
+  d=n-\dim_E(U\cap k\Lambda)\ge\max(0,n-h),
+\]
+and $d=n$ if they are independent modulo $k\Lambda$.  Sharpness is Proposition~\ref{prop:sharp} below.
+\end{proof}
+
+The same argument shows that the fields in (iii) and (iv) are algebraic over
+the fields generated by $\cP_\phi$ and the data at the $\nu_i$, by
+Lemma~\ref{lem:change}(c).
+
+\begin{corollary}[Yu]
+\label{cor:yu}
+%
+If $z\in\kbar$ is nonzero, then $e_\phi(z)$ is transcendental over $k$; that is,
+$\cH_\phi\cap\kbar=\{0\}$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:exact} with $b=1$,
+$\trdeg_kk(z,e(z),F_1(z),\dots,F_{r-1}(z))\ge r$; if $z$ and $e(z)$ were both
+algebraic, only $r-1$ coordinates would remain.
+\end{proof}
+
+This is a theorem of Yu \cite{Yu86}; here it is a consequence of
+Theorem~\ref{thm:exact}.  The set $\cH_\phi$ is an $E$-vector space: for
+$c=db/a(\theta)$ with $b\in\End(\phi)$ and $0\ne a\in A$, $e(db\cdot w)=b(e(w))$,
+and $e(w/a(\theta))$ is a root of $\phi_a(X)=e(w)$.  It contains $k\Lambda$.
+
+\begin{proposition}
+\label{prop:sharp}
+%
+Let $n\ge0$ and $0\le c\le\min(n,h)$.  Let $\omega_1,\dots,\omega_c$ be periods
+linearly independent over $E$, let $a_1,\dots,a_{n-c}\in\kbar$ be linearly
+independent over $E$, and let $u=(\omega_1,\dots,\omega_c,a_1,\dots,a_{n-c})$.
+Then $u$ is linearly independent over $E$,
+$\dim_E(k\Lambda\cap\sum_iEu_i)=c$, and equality holds in
+Theorem~\ref{thm:A}\textup{(iii)} and \textup{(iv)}.
+\end{proposition}
+
+\begin{proof}
+If $\sum_ax_a\omega_a+\sum_iy_ia_i$ lies in $k\Lambda$ with $x_a,y_i\in E$, then
+$\sum_iy_ia_i\in k\Lambda\cap\kbar\subseteq\cH_\phi\cap\kbar=\{0\}$ by
+Corollary~\ref{cor:yu}, so all $y_i$ vanish.  This gives the independence and
+the overlap $c$, so $d_\phi(u)=n-c$.  The field $k(\cP_\phi,u,e(u))$ is
+generated over $\cP_\phi$ by the $n-c$ values $e(a_i)$, and the field with the
+quasi-logarithms by the $r(n-c)$ values $e(a_i)$, $F_j(a_i)$; so the upper
+bounds $r^2/s+(n-c)$ and $r^2/s+r(n-c)$ hold.  Elements as in the statement
+exist because $\kbar$ has infinite dimension over $E$.
+\end{proof}
+
+\subsection{Rank one}
+\label{subsec:rank-one}
+
+Let $r=1$.  Then $\phi_T=\theta+\kappa_1\tau$, and for $c\in\kbar$ with
+$c^{q-1}=\kappa_1$ the scalar $c$ is an isomorphism from $\phi$ to the Carlitz
+module $C$, $C_T=\theta+\tau$, so that $e_\phi(z)=c^{-1}\eC(cz)$ and
+$\Lambda_\phi=c^{-1}A\pit$.  Here $E_\phi=k$, $s=h=1$, there are no
+quasi-periodic functions, and $\cP_\phi=\kbar(\pit)$.
+Theorem~\ref{thm:A}(ii) for $\phi$ is therefore the statement that
+$\trdeg_kk(u,\eC(u))\ge\dim_k\sum_iku_i$ for all $u_i\in\Ci$, which is
+\cite[Theorem~1]{Bak26a} (Denis's conjecture for the Carlitz module, in
+Pellarin's form).  Part (i) is the transcendence of $\pit$, and parts (iii)
+and (iv), which coincide, follow from \cite[Theorem~1]{Bak26a} applied to the
+tuple $(c^{-1}\pit,\nu_1,\dots,\nu_d)$, which is linearly independent over
+$k$.  For $r=1$ the proof of the present paper differs from that of
+\cite{Bak26a} only in the functional step (Remark~\ref{rem:F-rank-r1}).
+
+\subsection{Rank two}
+\label{subsec:rank-two}
+%
+%
+%
+%
+%
+
+Let $r=2$, so that $F=F_1$, $h=2/s$ and $\cP_\phi=\kbar(\omega_1,\omega_2,
+F(\omega_1),F(\omega_2))$ for an $A$-basis $\omega_1,\omega_2$ of $\Lambda$.
+For a finite tuple $U$ choose a subtuple $w$ of $U$ that is an $E$-basis of
+$\langle U\rangle_E$, and put $p_U=p(w)$, with $p$ as in
+Theorem~\ref{thm:exact}.  By Lemma~\ref{lem:change}(c) the field
+$k(U,e(U),F(U))$ is algebraic over $k(w,e(w),F(w))$, so
+Theorem~\ref{thm:exact} gives $T(U;U)=2r_U+p_U$; in particular $p_U$ does not
+depend on the choice of $w$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\emph{Upper bound.}  By Lemma~\ref{lem:change}(c), $U$ is algebraic over $\kbar$
+and the $r_U$ entries of $w$, since $E\subset\kbar$; and if $w'$ is a subtuple
+of $S$ forming an $E$-basis of $\langle S\rangle_E$, then $F(S)$ is algebraic over
+$\kbar(e(U),U,F(w'))$.  Hence $T(U;S)\le\trdeg_kk(e(U))+r_U+r_S$.
+
+\emph{Lower bound.}  Extend $w'$ to a subtuple $w$ of $U$ forming an $E$-basis of
+$\langle U\rangle_E$.  By Lemma~\ref{lem:change}(c), $k(U,e(U),F(U))$ is algebraic
+over $k(U,e(U),F(S),F(w_i):w_i\notin w')$, so
+$T(U;U)\le T(U;S)+(r_U-r_S)$, and therefore
+$T(U;S)\ge2r_U+p_U-(r_U-r_S)=r_U+r_S+p_U$.  Comparing with the upper bound for
+$S=U$ gives $0\le p_U\le\trdeg_kk(e(U))$.
+
+\emph{Consequences.}  For (a) take $U=(\omega_1,\omega_2,u_1,\dots,u_n)$, so that
+$r_U=h+b$; with $S=(\omega_1,\omega_2)$, $r_S=h$ and $T(U;S)=\trdeg_kk(\cP_\phi,
+u,e(u))\ge2h+b+p_U\ge4/s+b$; with $S=U$, $T(U;U)=4/s+2b+p_U$.  For (b) take
+$S=(\omega_1,\omega_2,u_j:j\in J)$, so that $r_S=h+b_J$.  For (c) take $U=u$,
+with $r_U=n$, and $S=\varnothing$ or $S=U$; the last inequality of (c) is
+Theorem~\ref{thm:A}(iii).
+\end{proof}
+
+The counts of Theorem~\ref{thm:B} are attained: by
+Proposition~\ref{prop:sharp}, for every $b$ and every $0\le c\le\min(n,2/s)$
+there are tuples with $p_U=0$ and equality in (a).  In the four cases (no
+complex multiplication or complex multiplication; arguments independent
+modulo the periods or not) the sharp lower bounds for
+$\trdeg_kk(\cP_\phi,u,e(u))$ are $4+b$, $2+b$, $4+n$, $2+n$, and with the
+quasi-logarithms adjoined $4+2b$, $2+2b$, $4+2n$, $2+2n$; complex
+multiplication by a purely inseparable quadratic extension, which occurs only
+in characteristic two, is included.
+
+\subsection{Iterated values}
+
+\begin{lemma}
+\label{lem:relative}
+%
+%
+Let $z_1,\dots,z_N\in\Ci$ be linearly independent over $E$ modulo $\cH_\phi$.
+Then
+\[
+  \trdeg_{B_\phi}B_\phi\bigl(e(z_i),\bY(z_i):1\le i\le N\bigr)\ge rN .
+\]
+\end{lemma}
+
+\begin{proof}
+First let $w_1,\dots,w_a\in\cH_\phi$ be linearly independent over $E$.  The list
+$w_1,\dots,w_a,z_1,\dots,z_N$ is linearly independent over $E$, because
+$\cH_\phi$ is an $E$-vector space.  By Theorem~\ref{thm:exact},
+\[
+  \trdeg_kk\bigl(e(w),\bY(w),e(z),\bY(z)\bigr)\ge r(a+N);
+\]
+the $e(w_i)$ are algebraic, and $\kbar(\bY(w))$ has transcendence degree at most
+$ra$, so the transcendence degree of $\kbar(\bY(w),e(z),\bY(z))$ over
+$\kbar(\bY(w))$ is at least $rN$.  A transcendence degree
+over $B_\phi$ is already attained over the algebraic closure of a finitely
+generated subfield, and every finitely generated subfield of $B_\phi$ is
+algebraic over $\kbar(\bY(w'):w'\in F_0)$ for a finite set $F_0\subset\cH_\phi$;
+replacing $F_0$ by an $E$-basis $w$ of its span, which does not change this
+algebraic closure by Lemma~\ref{lem:change}(c), the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+%
+Write $B=B_\phi$.  By Corollary~\ref{cor:yu}, $\cH_\phi\cap\kbar=\{0\}$, so the
+roots $a_1,\dots,a_n$, being linearly independent over $E$, are linearly
+independent over $E$ modulo $\cH_\phi$.  We show by induction on $m\ge0$ that
+the values at all vertices of depths $1,\dots,m+1$ are algebraically
+independent over $B$.
+
+Assume this for depths $1,\dots,m$ (for $m=0$ there is nothing to assume).
+The list of all vertices of depths $0,\dots,m$ is linearly independent over
+$E$ modulo $\cH_\phi$: in a relation $\sum_xc_xx\in\cH_\phi$ with $c_x\in E$,
+the coefficients and the element of $\cH_\phi$ lie in $B$, as do the roots, so
+the induction hypothesis forces $c_x=0$ for every non-root vertex $x$; what
+remains is $\sum c_aa\in\cH_\phi\cap\kbar=\{0\}$, so all $c_a=0$.  Let $N$ be the
+number of these vertices.  By Lemma~\ref{lem:relative} the field they generate
+over $B$ together with their values under $e_\phi,F_1,\dots,F_{r-1}$ has
+transcendence degree at least $rN$.  Every vertex of depth $0,\dots,m$ is a root,
+which lies in $B$, or a child of an earlier vertex; so this field is generated
+over $B$ by the values at the $rN$ vertices of depths $1,\dots,m+1$.  These are
+therefore algebraically independent over $B$.  Every finite set of vertices
+lies in some finite depth.
+\end{proof}
+
+For $r=2$ and the single root $1$, Theorem~\ref{thm:C} says that all nonempty
+compositions of $e_\phi$ and $F$ evaluated at $1$ are algebraically independent
+over $B_\phi$, hence over $\cP_\phi$; in particular $e_\phi(1)$,
+$e_\phi(e_\phi(1))$, \dots\ are algebraically independent over $\cP_\phi$.
+
+%
+\section{Families of Drinfeld modules}
+\label{sec:families}
+
+For a Drinfeld module $\phi$ over $\kbar$ with a chosen $A$-basis
+$\lambda_1,\dots,\lambda_r$ of $\Lambda_\phi$ we write
+$U_\phi=(\bG_{\lambda_1}\ \cdots\ \bG_{\lambda_r})$, and $\cA_\phi$ for the linear
+part of the matrix of Proposition~\ref{prop:system}, so that
+$\sigma U_\phi=\cA_\phi U_\phi$ and
+$\det\cA_\phi=(-1)^{r-1}\kappa_r^{-q}(t-\theta^q)$.  By
+Lemma~\ref{lem:anderson}(e) and Proposition~\ref{prop:periods},
+$\cP_\phi=\kbar(U_\phi(\theta))$.  For the Carlitz module $C$ put
+$G_C=f_{\pit}^{(1)}$; then $\sigma G_C=(t-\theta^q)G_C$ and $G_C(\theta)=-\pit$, by
+Lemma~\ref{lem:anderson}(b) and (d).
+
+\subsection{Two counterexamples}
+\label{subsec:counter}
+
+\begin{lemma}
+\label{lem:fixed}
+%
+The fields $\KT$ and $\LL$ are linearly disjoint over $\QT$ inside $\Ci((t))$.
+In particular the elements of $\LL$ fixed by $\sigma$ form the field $\QT$.  For
+every field $K\supseteq\Fq$, the fields $\KT$ and $K(t)$ are linearly disjoint
+over $\QT$ inside $K((t))$.
+\end{lemma}
+
+\begin{proof}
+Let $c_1,\dots,c_N\in\KT$ be linearly independent over $\QT$ and suppose
+$\sum_ia_ic_i=0$ with $a_i\in\LL$ not all zero.  Clearing a common denominator
+we may take $a_i\in\Tate$ with maximal Gauss norm $1$.  The reductions
+$\bar a_i$ modulo the maximal ideal of the valuation ring of $\Ci$ are
+polynomials over the residue field $\Fbar$, not all zero, and since each $c_i$
+has coefficients in $\Fq$ and finitely many negative powers, reduction gives
+$\sum_i\bar a_ic_i=0$ in $\Fbar((t))$.  Expanding the finitely many
+coefficients of the $\bar a_i$ in an $\Fq$-basis of the finite field they
+generate gives a nontrivial relation over $\Fq[t]$, a contradiction.  An element
+of $\LL$ fixed by $\sigma$ has its Laurent coefficients in $\Fq$, so lies in
+$\LL\cap\KT$, which is $\QT$ by disjointness.  The last assertion is proved in
+the same way, expanding the coefficients of a relation over $K[t]$ in an
+$\Fq$-basis of the space they span.
+\end{proof}
+
+\begin{proposition}
+\label{prop:counter1}
+%
+Let $\phi_T=\theta+\tau^2$.  Then $\phi$ has rank two, $E_\phi=\mathbb
+F_{q^2}(\theta)$ and $s_\phi=2$, so that $1+r_\phi^2/s_\phi=3$ for the pair
+$(C,\phi)$.  But $\pit\in\cP_\phi$, so
+$\trdeg_{\kbar}\cP_C\cP_\phi=\trdeg_{\kbar}\cP_\phi=2$.
+\end{proposition}
+
+\begin{proof}
+Every $\zeta\in\mathbb F_{q^2}$ commutes with $\phi_T$, so
+$E_\phi\supseteq\mathbb F_{q^2}(\theta)$, and $s_\phi$ divides $r=2$.  By
+Proposition~\ref{prop:system}(a), $\sigma\det U_\phi=-(t-\theta^q)\det U_\phi$.
+Let $c\in\kbar$ with $c^{q-1}=-1$; then $\det U_\phi/(cG_C)\in\LL$ is fixed by
+$\sigma$, hence lies in $\QT$ by Lemma~\ref{lem:fixed}, and it is nonzero by
+Lemma~\ref{lem:tower}(a).  Its zeros and poles lie in $\Fbar$, and $\theta$ is
+transcendental, so evaluating at $t=\theta$ gives $\pit\in\kbar(U_\phi(\theta))
+=\cP_\phi$.  By Proposition~\ref{prop:periods}, $\trdeg\cP_\phi=r^2/s=2$.
+Explicitly, $\phi$ is the Carlitz module of $\mathbb F_{q^2}[T]$, its lattice is
+$\mathbb F_{q^2}[\theta]\omega$, and $\cP_\phi=\kbar(\omega,F_1(\omega))$, since
+$F_1(\zeta\omega)=\zeta^qF_1(\omega)$.
+\end{proof}
+
+\begin{remark}
+\label{rem:legendre}
+%
+The argument applies to every Drinfeld module $\phi$ over $\kbar$: with
+$c^{q-1}=(-1)^{r-1}\kappa_r^{-q}$, the quotient $\det U_\phi/(cG_C)$ lies in
+$\QT^\times$, and so $\pit\in\cP_\phi$.  Hence for every family of $n\ge2$
+Drinfeld modules over $\kbar$,
+$\trdeg_{\kbar}\cP\le\sum_ir_i^2/s_{\phi_i}-(n-1)$; for example, for the Carlitz
+module and a rank-two module without complex multiplication the naive count is
+$5$ and the true value is at most $4$.  On Tate modules the same computation
+says that the determinant characters of all Drinfeld modules agree on an open
+subgroup (Section~\ref{subsec:thmE}).
+\end{remark}
+
+\begin{proposition}
+\label{prop:counter2}
+%
+Let $\Psi_S=\theta^{1/p}+\tau$, a Drinfeld $\Fq[S]$-module of rank one with
+characteristic map $S\mapsto\theta^{1/p}$, and let $\chi$ be its restriction
+to $A$ along $T=S^p$, so that $\chi_T=\Psi_S^{\circ p}$.  Then $\chi$ has rank
+$p$, $E_\chi=k^{1/p}$, $e_\chi(z)^p=\eC(z^p)$, and
+$\Lambda_\chi=\Fq[\theta^{1/p}]\,\pit^{1/p}$.  For every nonzero $z\in\kbar$,
+$d_C(z^p)=d_\chi(z)=1$, but the four numbers $z^p$, $\eC(z^p)$, $z$, $e_\chi(z)$
+generate over $\cP_C\cP_\chi$ a field of transcendence degree at most one.
+\end{proposition}
+
+\begin{proof}
+The constant term of $\chi_T$ is $\theta$, its $\tau$-degree is $p$, and
+$\Psi_S$ commutes with it, so $E_\chi\supseteq k(\theta^{1/p})$, of degree $p$
+over $k$, and $s_\chi$ divides $p$.  The exponential of $\Psi$ satisfies
+$e_\Psi(\theta z)=\chi_T(e_\Psi(z))$, so $e_\chi=e_\Psi$.  The $p$-th power of
+the polynomial $\Psi_S(x)=\theta^{1/p}x+x^q$ is $\theta x^p+x^{qp}=C_T(x^p)$;
+hence $w\mapsto e_\Psi(w^{1/p})^p$ is an $\Fq$-linear entire function with
+derivative one satisfying the functional equation of $\eC$, and equals $\eC$.
+Thus $e_\chi(z)^p=\eC(z^p)$ and $\Lambda_\chi=\{z:z^p\in A\pit\}$.  For
+$0\ne z\in\kbar$, $z^p\notin k\pit$ and $z\notin k\Lambda_\chi=k^{1/p}\pit^{1/p}$
+because $\pit$ is transcendental; so $d_C(z^p)=d_\chi(z)=1$.  The field in
+question is generated over $\cP_C\cP_\chi$ by $e_\chi(z)$.
+\end{proof}
+
+So the inequality $\trdeg_kk(\cP,u,e(u))\ge\trdeg\cP+\sum_id_{\phi_i}(u_{i\bullet})$
+fails for the pair $(C,\chi)$, which is not isogenous since the ranks differ;
+the cause is the identification of the logarithm directions $z^p$ and $z$ by the
+purely inseparable map $w\mapsto w^p$.  Also $\pit\in\cP_\chi$, so the pure part
+of the naive count for $(C,\chi)$ is $1+p$, while
+$\trdeg\cP_C\cP_\chi=\trdeg\cP_\chi=p$ by Proposition~\ref{prop:periods}.
+
+\subsection{A descent lemma for rational Frobenius systems}
+
+\begin{lemma}
+\label{lem:descent}
+%
+Let $K$ be a field finitely generated over $\Fq$, and let $\sigma$ act on
+$K((t))$ by the $q$-th power on coefficients, fixing $t$.  Let
+$M\in\Mat_N(K(t))$ be regular at $t=0$, and let $Y\in K((t))^N$, with its
+coefficients in $K$ itself, satisfy $\sigma Y=MY$.  Then there are a finite
+extension $K'/K$, vectors $Y_1,\dots,Y_b\in K'(t)^N$ and elements
+$c_1,\dots,c_b\in\KT$, linearly independent over $\QT$, such that
+\[
+  Y=\sum_{\ell=1}^bc_\ell Y_\ell\qquad\text{and}\qquad
+  \sigma Y_\ell=MY_\ell\quad(1\le\ell\le b).
+\]
+\end{lemma}
+
+The conclusion is not that $Y$ is rational: a nonrational $h\in\OT$ satisfies
+$\sigma h=h$.
+
+\begin{proof}
+Multiplying by a power of $t$, which $\sigma$ fixes, we may assume
+$Y\in K[[t]]^N$.  Write $M=P/D$ with $P\in\Mat_N(K[t])$, $D\in K[t]$ and
+$D(0)=1$, so that
+\begin{equation}\label{eq:DY}
+  D\,\sigma Y=PY ,
+\end{equation}
+and enlarge $K$ by a finite extension so that $D$ splits over $K$.  We use the
+valuations $v\in\cV$ and the conjugates of Section~\ref{sec:northcott}, for
+this enlarged field.
+
+\emph{Step 1: growth of coefficients.}  Write $Y=\sum_{n\ge0}y_nt^n$ and let
+$y^{[q]}$ denote the entrywise $q$-th power.  By \eqref{eq:DY},
+$y_n^{[q]}=\sum_{i\ge0}P_iy_{n-i}-\sum_{j\ge1}D_jy_{n-j}^{[q]}$.  For a fixed
+valuation and conjugate put $L_n=\log^+\|y_n\|$ and
+$L^*_{n-1}=\max_{k<n}L_k$ (zero for $n=0$).  Then
+$qL_n\le C_v+\max(L_n,qL^*_{n-1})$ with $C_v$ independent of $n$, so
+$L_n\le L^*_{n-1}+C_v/(q-1)$.  Hence $Y$ has a positive radius of convergence at
+every valuation and conjugate, and at the valuations where all coefficients of
+$D$ and $P$ are integral in every conjugate, $C_v=0$ and every $y_n$ is
+integral.  It remains to treat the finitely many other valuations.
+
+\emph{Step 2: continuation to the open unit disc.}  Fix such a valuation and a
+conjugate, and work in the completion of an algebraic closure, which is
+perfect.  From $\sigma Y=MY$ we get $Y=M^{(-1)}Y^{(-1)}$, and by iteration
+\begin{equation}\label{eq:iterate-back}
+  Y=M^{(-1)}M^{(-2)}\cdots M^{(-j)}\,Y^{(-j)} .
+\end{equation}
+If $\rho>0$ is a radius of convergence of $Y$, then $Y^{(-j)}$ converges on
+$|t|<\rho^{1/q^j}$, and the right side is meromorphic there, with possible poles
+only at the points $b^{1/q^i}$, $1\le i\le j$, where $D(b)=0$; note $b\ne0$ since
+$D(0)=1$.  The identities for different $j$ agree as formal series, so $Y$
+extends meromorphically to the open unit disc.  For a given point $a$ with
+$|a|<1$ and a given root $b$, at most one $i$ satisfies $b^{1/q^i}=a$, since the
+absolute values $|b|^{1/q^i}$ are distinct when $0<|b|<1$.  Hence every pole of
+an entry of $Y$ in the open unit disc has order at most $\deg D$.
+
+\emph{Step 3: the far candidate poles do not occur.}  Let $K_v$ be the
+completion of $K$ at the chosen valuation and conjugate; its valuation is
+discrete, with value group $\mathbb Z$.  Let $b$ be a root of $D$, so $b\in K$,
+with $0<|b|<1$, put $a_j=b^{1/q^j}$, and let $e_j=[K_v(a_j):K_v]$, a power of $p$.
+Since $a_j^{e_j}\in K_v$, the number $e_jv(b)/q^j$ is an integer, so
+$e_j\ge q^j/v(b)$.  A power series $G$ over $K_v$ converging at $a_j$ and
+vanishing there has order at $a_j$ divisible by $e_j$: write
+$G(t)=\sum_{i<e_j}t^iG_i(t^{e_j})$, let $l$ be the least order of the nonzero
+$G_i$ at $a_j^{e_j}$, and use $t^{e_j}-a_j^{e_j}=(t-a_j)^{e_j}$ and the linear
+independence of $1,a_j,\dots,a_j^{e_j-1}$ over $K_v$; the order is $e_jl$.
+Multiply $Y$ by a polynomial $J_0$ over $K$ clearing all the finitely many
+candidate poles $b'^{1/q^i}$ of absolute value at most $|a_j|$; then $J_0Y$
+converges on a disc containing $a_j$ and has coefficients in $K_v$, and $J_0$,
+a polynomial over $K_v$, also has order at $a_j$ divisible by $e_j$.  Hence a
+pole of $Y$ at $a_j$ has order divisible by $e_j$; by Step 2 it is at most
+$\deg D$, so there is no pole at $a_j$ once $e_j>\deg D$.  So $Y$ has only
+finitely many poles in the open unit disc at this valuation and conjugate.
+
+\emph{Step 4: one denominator.}  There are finitely many valuations and
+conjugates to consider, so a single nonzero polynomial $J\in K[t]$, a product
+of powers of polynomials $t^{q^i}-b$, clears all these poles.  Then $Z=JY$ is
+analytic on the open unit disc at each of them, its coefficients are integral
+at all but finitely many valuations, and $\sigma Z=NZ$ with $N=(\sigma J/J)M$
+rational over $K$.
+
+\emph{Step 5: bounded coefficients.}  For $0<\varrho<1$ let $\|\cdot\|_\varrho$ be
+the Gauss norm on the disc of radius $\varrho$.  Write $N=N_1/N_0$ with
+polynomial $N_1$ and scalar polynomial $N_0$.  Then
+$\|Z\|_\varrho^q=\|\sigma Z\|_{\varrho^q}$ and
+$\|N_0\|_{\varrho^q}\|\sigma Z\|_{\varrho^q}=\|N_1Z\|_{\varrho^q}\le
+\|N_1\|_{\varrho^q}\|Z\|_\varrho$, so for $Z\ne0$
+\[
+  \|Z\|_\varrho^{q-1}\le\|N_1\|_{\varrho^q}/\|N_0\|_{\varrho^q},
+\]
+which is bounded as $\varrho\to1$; zeros of $N_0$ inside the disc do not matter
+for Gauss norms.  Letting $\varrho\to1$ bounds all Taylor coefficients of $Z$ at
+this valuation and conjugate.
+
+\emph{Step 6: conclusion.}  By Steps 1 and 5 and Lemma~\ref{lem:northcott}, the
+entries of all Taylor coefficients of $Z$ lie in a finite subset of $K$.  Let
+$\varepsilon_1,\dots,\varepsilon_\mu$ be an $\Fq$-basis of its span; then every
+entry of $Z$ is $\sum_\nu\varepsilon_\nu h_\nu(t)$ with $h_\nu\in\OT$.  Dividing by
+$J$ and by the preliminary power of $t$, and choosing a $\QT$-basis
+$c_1,\dots,c_b$ of the span of the finitely many series $h_\nu$ so obtained, we
+get $Y=\sum_\ell c_\ell Y_\ell$ with $Y_\ell\in K(t)^N$.  Then
+$\sum_\ell c_\ell(\sigma Y_\ell-MY_\ell)=0$, and Lemma~\ref{lem:fixed} gives
+$\sigma Y_\ell=MY_\ell$.
+\end{proof}
+
+\begin{remark}
+\label{rem:descent-sharp}
+%
+The hypothesis that the coefficients of $Y$ lie in a finitely generated field
+cannot be dropped.  The function $f=f_{\pit}$ of the Carlitz module satisfies
+$\sigma f=(t-\theta)f$, and $t-\theta$ is regular at $0$.  If $y\in K'(t)$
+satisfied $\sigma y=(t-\theta)y$ and $y\ne0$, then $g(a)=\ord_ay$ would satisfy
+$g(a^{1/q})-g(a)=\delta_{a,\theta}$, so $g$ would be constant on each half of the
+infinite orbit of $\theta$ under $a\mapsto a^q$, with constants differing by one,
+and $y$ would have infinitely many zeros or poles.  So the lemma would force
+$f=0$; it does not apply because the coefficients
+$\eC(\pit/\theta^{m+1})$ generate an infinite extension of $k$.
+\end{remark}
+
+\subsection{Intertwiners and isogenies}
+
+\begin{lemma}
+\label{lem:intertwiner}
+%
+%
+%
+%
+Let $\phi$ and $\phi'$ be Drinfeld $A$-modules of ranks $r$ and $r'$ defined over
+a field $K\subset\Ci$ finitely generated over $k$.  Suppose that there is a
+nonzero $D\in M_{r',r}(\OmT)$ with $D\rho_\phi(\gamma)=\rho_{\phi'}(\gamma)D$ for
+all $\gamma$ in an open subgroup of $G_K$.  Then there is a nonzero morphism
+$\phi\to\phi'$ defined over a finite extension of $K$; in particular $r=r'$.
+\end{lemma}
+
+\begin{proof}
+The intertwining conditions are linear equations over $\KT$ in the entries of
+$D$, so there is a nonzero solution over $\KT$; and replacing $K$ by a finite
+separable extension we may assume the open subgroup is $G_K$.  Put
+$Z=U_{\phi'}DU_\phi^{-1}$.  By Lemma~\ref{lem:tower}, $\gamma Z=Z$ for
+$\gamma\in G_K$, so $Z$ has its coefficients in $K$, and
+$\sigma Z=\cA_{\phi'}Z\cA_\phi^{-1}$.  The matrices $\cA_\phi^{\pm1}$,
+$\cA_{\phi'}^{\pm1}$ are regular at $t=0$, since $\theta^q\ne0$.  By
+Lemma~\ref{lem:descent} applied to the vectorized equation there is a nonzero
+$Z_0$ over $K'(t)$, $K'/K$ finite, with $\sigma Z_0=\cA_{\phi'}Z_0\cA_\phi^{-1}$.
+
+Let $\cA^0_\phi$ be the companion matrix whose first $r-1$ rows are shifts and
+whose last row is $\kappa_r^{-1}(t-\theta,-\kappa_1,\dots,-\kappa_{r-1})$, so that
+$\cA_\phi=\sigma\cA^0_\phi$, and similarly for $\phi'$.  Then
+$B=(\cA^0_{\phi'})^{-1}Z_0\cA^0_\phi$ is nonzero and
+\begin{equation}\label{eq:horizontal}
+  \sigma B=\cA^0_{\phi'}B(\cA^0_\phi)^{-1}.
+\end{equation}
+Let $a\notin\Fbar$ be a finite point.  The order of $\sigma B$ at $a^q$, the
+minimum of the orders of the entries, equals the order of $B$ at $a$; and if
+$a^q\ne\theta$, the matrices $\cA^0$ and their inverses are regular and
+invertible at $a^q$, so the right side of \eqref{eq:horizontal} has the same
+order at $a^q$ as $B$.  Hence the order of $B$ is constant on each of the two
+infinite halves of the orbit $\{a^{q^n}:n\in\mathbb Z\}$ separated by the edge
+ending at $\theta$, and since $B$ is rational it has no pole at $a$.  So the
+poles of $B$ lie in $\Fbar$, and multiplying by a nonzero element of $\Fq[t]$,
+which $\sigma$ fixes, we may assume $B$ is a polynomial matrix.
+
+Let $M_\phi=K'\{\tau\}$, with $K'[t]$ acting by $c\,t^j\cdot m=c\,m\,\phi_{T^j}$.
+Comparing $\tau$-degrees shows that $M_\phi$ is a free $K'[t]$-module with basis
+$1,\tau,\dots,\tau^{r-1}$, and from
+$\tau^r=\kappa_r^{-1}(t-\theta)\cdot1-\sum_{i<r}\kappa_r^{-1}\kappa_i\tau^i$ the
+matrix of left multiplication by $\tau$ in this basis, in row convention, is
+$\cA^0_\phi$.  The relation \eqref{eq:horizontal} for the polynomial matrix $B$
+says exactly that $B$ is the matrix of a $K'[t]$-linear map
+$\mathsf f\colon M_{\phi'}\to M_\phi$ commuting with left multiplication by
+$\tau$.  Such a map is left $K'\{\tau\}$-linear, so $\mathsf f(m)=mb$ with
+$b=\mathsf f(1)\ne0$, and $K'[t]$-linearity at $m=1$ reads $\phi'_Tb=b\phi_T$.
+So $b$ is a nonzero morphism $\phi\to\phi'$ over $K'$.
+\end{proof}
+
+This is a case of the Tate conjecture for Drinfeld modules, proved by Taguchi and
+Tamagawa \cite{Tag95,Tam94}; %
+the proof above is the one we use.
+
+\subsection{The pure comparison}
+
+Let $\phi_1,\dots,\phi_n$ be Drinfeld modules over $\kbar$ of ranks $r_i$, with
+chosen lattice bases, let $K_0\subset\kbar$ be finite over $k$ and contain the
+coefficients of the $\phi_i$ and of their endomorphisms, and let
+\[
+  \rho=(\rho_1,\dots,\rho_n)\colon G_{K_0}\to\cG_{\rm amb}(\KT),\qquad
+  \cG_{\rm amb}=\prod_i\GL_{r_i}.
+\]
+Let $H\subseteq\cG_{\rm amb}$ be the identity component of the Zariski closure of
+$\rho(G_{K_0})$ over $\OmT$, and $g_*=\dim H$.  A finite-index subgroup of
+$\rho(G_{K_0})$ has the same identity component of its closure, so $H$ and
+$g_*$ do not change if $K_0$ is replaced by a finite extension, and they do not
+change, up to conjugation, if the lattice bases are changed or a $\phi_i$ is
+replaced by an isogenous module.  We replace $K_0$ by a finite extension so that
+the Zariski closure of $\rho(G_{K_0})$ is connected.
+
+\begin{lemma}
+\label{lem:orbit}
+%
+Let $\phi_1,\dots,\phi_n$ be Drinfeld modules defined over a field
+$K\subset\Ci$ finitely generated over $k$, and let $H_K$ be the Zariski closure
+of $\rho(G_K)$.  Then
+$\trdeg_{\Ci(t)}\Ci(t)(U_{\phi_1},\dots,U_{\phi_n})\ge\dim H_K$.
+\end{lemma}
+
+\begin{proof}
+Let $\fa\subset\Ci(t)[X]$ be the ideal of polynomial relations of
+$U=(U_{\phi_i})_i$, in matrix indeterminates $X$.  By
+Lemmas~\ref{lem:tower} and~\ref{lem:descent-coef}, and since $\fa$ is finitely
+generated, $\fa$ is generated by polynomials with coefficients in $K_1(t)$ for a
+finite separable extension $K_1$ of $K$.  For $\gamma\in G_{K_1}$ these are
+satisfied by $\gamma U=U\rho(\gamma)$.  So the locus of $U$ over $\Ci(t)$,
+extended to an algebraic closure $\mathfrak M$ of $\Ci((t))$, contains
+$U\rho(\gamma)$ for all $\gamma\in G_{K_1}$, hence $U\cdot H'$, where $H'$ is the
+Zariski closure of $\rho(G_{K_1})$, of dimension $\dim H_K$.  Since $U$ is
+invertible, this has dimension $\dim H_K$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:pure}
+%
+$\trdeg_{\Ci(t)}\Ci(t)(U_{\phi_1},\dots,U_{\phi_n})=g_*$, and
+$\trdeg_{\kbar}\cP=g_*$ for the compositum $\cP$ of the $\cP_{\phi_i}$.
+\end{theorem}
+
+\begin{proof}
+The lower bound is Lemma~\ref{lem:orbit}.  For the upper bound we first describe
+$H$.  For each $i$ put $E_i=E_{\phi_i}$, let $m_i$ be the inseparable degree of
+$E_i/k$, and $h_i=r_i/s_{\phi_i}$.  The separable closure $E_i^{\rm s}$ of $k$ in
+$E_i$ has $E_i=E_i^{\rm s}(\theta^{1/m_i})$ (Lemma~\ref{lem:normal}(a) below), so
+\[
+  E_i\otimes_k\OmT\cong\prod_\eta\OmT[\epsilon]/(\epsilon^{m_i}),
+\]
+the product over the $k$-embeddings $\eta$ of $E_i^{\rm s}$ into $\OmT$, with
+$\epsilon=\theta^{1/m_i}\otimes1-1\otimes t^{1/m_i}$.  Accordingly
+$V_i\otimes\OmT=\bigoplus_\eta V_{i,\eta}$, each $V_{i,\eta}$ free of rank $h_i$
+over $\OmT[\epsilon]/(\epsilon^{m_i})$, and the centralizer of $\End(\phi_i)$ is
+$\prod_\eta\GL_{h_i}(\OmT[\epsilon]/(\epsilon^{m_i}))$.  By
+Corollary~\ref{cor:open} the projection of $H$ to this centralizer is onto.  Let
+$H_0$ be the image of $H$ in the product of the reduced blocks
+$\GL_{h_i}(\OmT)$, obtained by $\epsilon\mapsto0$, indexed by $j=(i,\eta)$.  The
+kernel of $H\to H_0$ is unipotent; $H_0$ is connected, maps onto every
+$\GL_{h_i}(\OmT)$, and is reductive, since its unipotent radical maps to a
+connected normal unipotent subgroup of each $\GL_{h_i}$, which is trivial.
+
+By Chevalley's theorem there are a representation $W$ of $\cG_{\rm amb}$ defined
+over $\Fq$, built from the standard representations by polynomial operations,
+and a line $\OmT v\subset W$ whose stabilizer is $H$; for instance, $W$ may be
+taken to be the space of polynomials of bounded degree in the matrix entries,
+under right translation, and $v$ a generator of the top exterior power of the
+subspace of polynomials vanishing on $H$.  Let $\chi$ be the character of $H$ on
+$\OmT v$, and $\delta_j$ the determinant of the reduced block $j$, as a
+character of $H$.  We claim that $\chi^c=\prod_j\delta_j^{a_j}$ for some $c>0$
+and integers $a_j$.  Indeed $\chi$ is trivial on the unipotent kernel of
+$H\to H_0$, so a $p$-power of $\chi$ is a character of $H_0$.  As $H_0$ is
+connected and reductive it is the product of its central torus $Z_0$ and its
+derived group, and characters are determined by their restrictions to $Z_0$.
+Since $H_0$ maps onto each $\GL_{h_j}$, $Z_0$ lies in the product of the scalar
+tori of the blocks, its characters are generated by the scalar coordinates
+$\varsigma_j$, and $\delta_j|_{Z_0}=\varsigma_j^{h_j}$; this gives the claim.  Each
+$\delta_j^{\pm1}$ is the character of $H$ on an $H$-stable line in a tensor
+construction of the standard representations: the socle
+$\epsilon^{m_i-1}V_{i,\eta}$ is $H$-stable and $H$ acts on it through block $j$,
+so its top exterior power gives $\delta_j$; the dual of the head
+$V_{i,\eta}/\epsilon V_{i,\eta}$, inside $V_{i,\eta}^\vee$, gives $\delta_j^{-1}$.
+So there is a representation $W'$ of the same kind and a vector $b_0\in W'$ on
+which $H$ acts by $\chi^{-c}$.  The vector $v^{\otimes c}\otimes b_0$ of
+$\cR=W^{\otimes c}\otimes W'$ is fixed by $H$, and an element fixing it
+preserves $\OmT v$; so $H$ is the stabilizer of a vector in $\cR$.
+
+The $H$-invariant vectors of $\cR$ are the solutions of
+$\cR(\rho(\gamma))w=w$, $\gamma\in G_{K_0}$, a linear system over $\KT$; choose a
+$\KT$-basis $w_1,\dots,w_N$ of them.  Then $H$ is the stabilizer of
+$w_1,\dots,w_N$.  Put $Y_\nu=\cR(U)w_\nu$, where $U=(U_{\phi_i})_i$.  By
+Lemma~\ref{lem:tower}, $\gamma Y_\nu=\cR(U)\cR(\rho(\gamma))w_\nu=Y_\nu$, so
+$Y_\nu$ has its coefficients in $K_0$; and $\sigma Y_\nu=\cR(\cA)Y_\nu$, where
+$\cA=(\cA_{\phi_i})_i$ and $\cR(\cA)$ is rational over $K_0$ and regular at
+$t=0$.  By Lemma~\ref{lem:descent}, after a finite extension $K'$ of $K_0$ and
+the choice of a common $\QT$-basis $c_1,\dots,c_b$ of the elements needed for all
+$\nu$ and of the entries of the $w_\nu$, we have $w_\nu=\sum_\ell c_\ell w_{\nu\ell}$
+with $w_{\nu\ell}\in\QT^{\dim\cR}$ and $Y_\nu=\sum_\ell c_\ell B_{\nu\ell}$ with
+$B_{\nu\ell}\in K'(t)^{\dim\cR}$.  Then
+$\sum_\ell c_\ell(\cR(U)w_{\nu\ell}-B_{\nu\ell})=0$ with coefficients in $\LL$,
+and Lemma~\ref{lem:fixed} gives
+\begin{equation}\label{eq:fixed-tensor}
+  \cR(U)w_{\nu\ell}=B_{\nu\ell}(t)\qquad\text{for all }\nu,\ell .
+\end{equation}
+These are algebraic equations over $\Ci(t)$ satisfied by $U$.  Every invertible
+$X$ over $\mathfrak M$ satisfying them has $\cR(X)w_\nu=\cR(U)w_\nu$ for all
+$\nu$, so $U^{-1}X\in H$.  Hence the locus of $U$ over $\Ci(t)$, whose
+invertible points are dense in it, has dimension at most $\dim H$.
+
+For the second assertion apply \eqref{eq:P7-main} to the system
+$\sigma U=\cA U$, flattened, with the tuple $\xi$ consisting of $\theta$, the
+coefficients of the $\phi_i$ and the entries of $U(\theta)$; by
+Proposition~\ref{prop:system} the marking is good and the branch value is
+$U(\theta)$.  All coordinates of $\xi$ other than $\theta$ and $U(\theta)$ are
+algebraic over $k$, so on the fixed-marking fibre they are locally constant, the
+observations are then determined, and the incidence is the point $\xi$; so
+$p_0=0$ and $\trdeg_kk(U(\theta))=g_*$.  Finally $\cP=\kbar(U(\theta))$.
+\end{proof}
+
+\subsection{Removing the inseparable part of the endomorphism field}
+\label{subsec:normalize}
+
+For a Drinfeld module $\psi$ and a power $m$ of $p$ we write $\psi^{[m]}$ and
+$\psi^{[1/m]}$ for the modules obtained by raising the coefficients of $\psi_T$
+to the powers $m$ and $1/m$.  Raising coefficients to a power of $p$ is a ring
+homomorphism of $\kbar\{\tau\}$.
+
+\begin{lemma}
+\label{lem:normal}
+%
+Let $\phi$ be a Drinfeld module of rank $r$ over $\kbar$, $E=E_\phi$, and let $m$
+be the inseparable degree of $E/k$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\theta^{1/m}\in E$; the field $E^m=\{x^m:x\in E\}$ is the separable
+closure $E^{\rm s}$ of $k$ in $E$; and $E=E^{\rm s}(\theta^{1/m})$.
+\item Let $\cO_E$ be the integral closure of $\Fq[\theta]$ in $E$.  Then
+$\Lambda^*=\cO_E\Lambda_\phi$ is the period lattice of a Drinfeld module
+$\phi^*$ over $\kbar$, there is an isogeny $\phi\to\phi^*$ with differential
+$1$, and $d\End(\phi^*)=\cO_E$.  The stabilizer of $k\Lambda_\phi$ in $\Ci$ is
+$E$.
+\item There is a Drinfeld $\Fq[S]$-module $\Psi$ over $\kbar$ of rank $r/m$, with
+characteristic map $S\mapsto\theta^{1/m}$, such that $\phi^*_T=\Psi_S^{\circ m}$.
+The module $\psi=\Psi^{[m]}$, with $\psi_T=(\Psi_S)^{[m]}$, is a Drinfeld
+$A$-module over $\kbar$ of rank $r/m$ with $e_\psi(z^m)=e_{\phi^*}(z)^m$,
+$\Lambda_\psi=\{\lambda^m:\lambda\in\Lambda^*\}$ and $E_\psi=E^m$, which is
+separable over $k$.
+\item Conversely, if $\psi$ is a Drinfeld module of rank $n$ over $\kbar$ with
+$E_\psi/k$ separable and $m$ is a power of $p$, then
+$\chi_{\psi,m}=(\psi^{[1/m]})^{\circ m}$, the restriction to $A$ along $T=S^m$
+of the $\Fq[S]$-module $S\mapsto\psi_T^{[1/m]}$, is a Drinfeld $A$-module of rank
+$mn$ with $e_{\chi_{\psi,m}}(w)^m=e_\psi(w^m)$ and
+$E_{\chi_{\psi,m}}=E_\psi^{1/m}$.  In \textup{(c)}, $\phi^*=\chi_{\psi,m}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) We use that for a function field $F$ of one variable over a perfect field,
+$[F:F^p]=p$ and an element of $F$ is a separating transcendental element if and
+only if it is not a $p$-th power.  %
+If $m>1$, then $E/\Fq(\theta)$ is not separable, so $\theta$ is not separating
+for $E$ and $\theta\in E^p$; then $E\supseteq k^{1/p}$, and $E/k^{1/p}$ has
+inseparable degree $m/p$.  Induction gives $\theta^{1/m}\in E$, and $E/k^{1/m}$ is
+separable; applying $x\mapsto x^m$, $E^m/k$ is separable.  Since $[E:E^m]=m$ equals
+the inseparable degree, $E^m=E^{\rm s}$.  As $\theta$ is separating for
+$E^{\rm s}$, $\theta\notin(E^{\rm s})^p$, so $[E^{\rm s}(\theta^{1/m}):E^{\rm s}]=m$
+and $E=E^{\rm s}(\theta^{1/m})$.
+
+(b) The ring $\cO_E$ is a finitely generated $A$-module containing $dR$, so
+$a\cO_E\subseteq dR$ for some $0\ne a\in A$ and
+$a\Lambda^*\subseteq\Lambda_\phi\subseteq\Lambda^*$; hence $\Lambda^*$ is a
+discrete $A$-lattice of rank $r$, and Fact~\ref{fact:unif}(b) gives $\phi^*$ and
+the isogeny with differential $1$, whose kernel $e_\phi(\Lambda^*)\subseteq
+\phi[a]$ consists of algebraic points; so $\phi^*$ is defined over $\kbar$.  If
+$ck\Lambda_\phi\subseteq k\Lambda_\phi$, then $ac\Lambda_\phi\subseteq
+\Lambda_\phi$ for some $0\ne a\in A$, so $ac\in dR$ and $c\in E$.  A scalar
+preserving $\Lambda^*$ therefore lies in $E$ and is integral over $A$, so lies in
+$\cO_E$; conversely $\cO_E\Lambda^*=\Lambda^*$.
+
+(c) Since $\theta^{1/m}\in\cO_E$, there is an endomorphism $\Psi_S$ of $\phi^*$ with
+differential $\theta^{1/m}$, and $\Psi_S^{\circ m}=\phi^*_T$ because both have
+differential $\theta$ (Lemma~\ref{lem:endo}(a)); its $\tau$-degree is $r/m$.  The
+exponential of $\Psi$ is that of $\phi^*$.  The $m$-th power of the polynomial
+$\Psi_S(x)$ is $\psi_T(x^m)$, so $w\mapsto e_{\phi^*}(w^{1/m})^m$ is an entire
+$\Fq$-linear function with derivative one satisfying the functional equation of
+$e_\psi$, hence equals $e_\psi$; this gives the formula for $\Lambda_\psi$.  The
+ring $\End(\phi^*)$ is commutative and contains $\Psi_S$, so it equals the ring
+of endomorphisms of $\Psi$, and raising coefficients to the $m$-th power
+identifies it with $\End(\psi)$; so $E_\psi=E^m$.
+
+(d) The same computations, with $m$-th roots in place of $m$-th powers.
+\end{proof}
+
+\begin{definition}
+\label{def:normal}
+%
+Let $\phi_1,\dots,\phi_n$ be Drinfeld modules over $\kbar$ and $u_{ij}\in\Ci$
+arguments of $\phi_i$.  For each $i$ let $m_i$ be the inseparable degree of
+$E_{\phi_i}/k$ and $\psi_i$ the module of Lemma~\ref{lem:normal}(c).  Group the
+$\psi_i$ into isogeny classes $\lambda$ over $\kbar$, choose a representative
+$\psi_\lambda$ in each, and isogenies $\psi_i\to\psi_\lambda$, with differentials
+$\beta_i$.  Put $n_\lambda=\rk\psi_\lambda$, $E_\lambda=E_{\psi_\lambda}$,
+$s_\lambda=[E_\lambda:k]$, $h_\lambda=n_\lambda/s_\lambda$,
+$M_\lambda=\max_{i\mapsto\lambda}m_i$, and $\chi_{\lambda,m}=\chi_{\psi_\lambda,m}$.
+The \emph{normalized arguments} are $x_{ij}=\beta_iu_{ij}^{m_i}$.  Put
+\[
+  d_\lambda=\dim_{E_\lambda}\frac{k\Lambda_{\psi_\lambda}
+  +\sum_{i\mapsto\lambda,\,j}E_\lambda x_{ij}}{k\Lambda_{\psi_\lambda}},
+  \qquad d_*=\sum_\lambda d_\lambda .
+\]
+Within each class order the $x_{ij}$ by decreasing $m_i$ and \emph{retain} an
+argument when it does not lie in the $E_\lambda$-span of $k\Lambda_{\psi_\lambda}$
+and the arguments retained before it.  Write $x_{\lambda a}$ for the retained
+arguments, $m_{\lambda a}$ for their levels, and put
+\[
+  R_*=\sum_{\lambda,a}n_\lambda m_{\lambda a},\qquad
+  w_{\lambda a}=x_{\lambda a}^{1/m_{\lambda a}},\qquad
+  \alpha_{\lambda a}=e_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a}).
+\]
+The number of retained arguments in the class $\lambda$ is $d_\lambda$.
+\end{definition}
+
+An isogeny $\psi_i\to\psi_\lambda$ with differential $\beta_i$ gives, by taking
+$m_i$-th roots of coefficients, an isogeny
+$\chi_{\psi_i,m_i}\to\chi_{\lambda,m_i}$ with differential $\beta_i^{1/m_i}$; with
+Lemma~\ref{lem:normal}(b) and (d) we get an isogeny
+$\phi_i\to\chi_{\lambda,m_i}$, $\lambda=\lambda(i)$, with differential
+$\beta_i^{1/m_i}$, which carries $u_{ij}$ to $x_{ij}^{1/m_i}$.  If every
+$E_{\phi_i}/k$ is separable and the $\phi_i$ are pairwise non-isogenous, then all
+$m_i=1$, the classes are the single modules, one may take $\beta_i=1$, and
+$d_*=\sum_id_{\phi_i}(u_{i\bullet})$.
+
+\begin{lemma}
+\label{lem:levels}
+%
+Let $\psi$ have separable endomorphism field, let $m=m'b'$ with $m',b'$ powers
+of $p$, let $\chi_m=\chi_{\psi,m}$, $\chi_{m'}=\chi_{\psi,m'}$, and let
+$z\in\Ci$.  Then for every $j\ge0$
+\[
+  \bigl(f^{\chi_{m'}}_{z^{b'}}\bigr)^{(j)}(t)
+  =\sum_{s=0}^{b'-1}t^{b'-1-s}\Bigl(\bigl(f^{\chi_m}_{\theta^{s/b'}z}\bigr)^{(j)}(t)
+  \Bigr)^{b'},
+\]
+where the outer power is the ordinary power of a series.  Consequently
+$e_{\chi_{m'}}(z^{b'})=e_{\chi_m}(z)^{b'}$, the packet $\bY_{\chi_{m'}}(z^{b'})$
+is algebraic over $\kbar(e_{\chi_m}(z),\bY_{\chi_m}(z))$, and
+$\cP_{\chi_{m'}}\subseteq\cP_{\chi_m}^{\rm alg}$.
+\end{lemma}
+
+\begin{proof}
+Put $x=z^m$.  The coefficient of $t^{K-1}$ in $f^{\chi_{m'}}_{z^{b'}}$ is
+$e_{\chi_{m'}}(z^{b'}/\theta^K)=e_\psi(x/\theta^{m'K})^{1/m'}$.  Write $K=b'k-s$ with
+$k\ge1$ and $0\le s<b'$; since $m'K=mk-m's$ and $1/m'=b'/m$, this equals
+$e_\psi\bigl((\theta^{s/b'}z)^m/\theta^{mk}\bigr)^{b'/m}=
+e_{\chi_m}(\theta^{s/b'}z/\theta^k)^{b'}$, which is the $b'$-th power of the
+coefficient of $t^{k-1}$ in $f^{\chi_m}_{\theta^{s/b'}z}$.  Since $b'$ is a power
+of $p$, $(\sum_ka_kt^k)^{b'}=\sum_ka_k^{b'}t^{b'k}$, and the identity follows for
+$j=0$; twisting gives it for all $j$.  The first consequence is
+$e_{\chi_{m'}}(z^{b'})^{m'}=e_\psi(z^m)=e_{\chi_m}(z)^m$.  For the second evaluate
+at $t=\theta$ for $j\ge1$ and use Lemma~\ref{lem:change}(c) for $\chi_m$, noting
+that $\theta^{s/b'}\in E_{\chi_m}$.  For the third, every period $w$ of
+$\chi_{m'}$ is $(w^{1/b'})^{b'}$ with $w^{1/b'}\in\Lambda_{\chi_m}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:reduce}
+%
+In the situation of Definition~\ref{def:normal}, let $\cF$ be the family of the
+modules $\chi_{\lambda(i),m_i}$, $1\le i\le n$, without repetitions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\cP^{\rm alg}$ is the algebraic closure of the compositum of the
+$\cP_\chi$, $\chi\in\cF$, and the number $g_*$ of the family $(\phi_i)$ equals
+that of $\cF$.
+\item $\kbar\bigl(\cP,u_{ij},e_{\phi_i}(u_{ij})\bigr)^{\rm alg}
+=\kbar\bigl(\cP,w_{\lambda a},\alpha_{\lambda a}\bigr)^{\rm alg}$.
+\item $\kbar\bigl(\cP,u_{ij},e_{\phi_i}(u_{ij}),F_{\phi_i,\ell}(u_{ij})\bigr)^{\rm alg}
+=\kbar\bigl(\cP,\alpha_{\lambda a},\bY_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a})
+\bigr)^{\rm alg}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) An isogeny with differential $c$ carries periods to periods multiplied by
+$c$ and, by Lemma~\ref{lem:change}(a) for morphisms, the period packets of one
+module linearly into those of the other; a reverse isogeny gives the reverse
+inclusion.  So $\cP_{\phi_i}^{\rm alg}=\cP_{\chi_{\lambda(i),m_i}}^{\rm alg}$.  The
+Galois representations of isogenous modules are conjugate over $\KT$, and
+repeating a module does not change the dimension of the Zariski closure.
+
+(b), (c) The isogeny $\phi_i\to\chi_{\lambda,m_i}$ carries $u_{ij}$ to
+$w_{ij}=x_{ij}^{1/m_i}$ and $e_{\phi_i}(u_{ij})$ to $e_{\chi_{\lambda,m_i}}(w_{ij})$,
+and by Lemma~\ref{lem:change}(a) and a reverse isogeny the packets correspond
+algebraically.  The retained arguments are among the $x_{ij}$.  If $x_{ij}$ is not
+retained, then $x_{ij}=\sum_ac_ax_{\lambda a}+\varpi$ with $c_a\in E_\lambda$,
+$\varpi\in k\Lambda_{\psi_\lambda}$, and the sum over retained arguments of level
+$m_{\lambda a}\ge m_i$.  Taking $m_i$-th roots,
+\[
+  w_{ij}=\sum_ac_a^{1/m_i}\,w_{\lambda a}^{m_{\lambda a}/m_i}+\varpi^{1/m_i},
+\]
+with $c_a^{1/m_i}\in E_{\chi_{\lambda,m_i}}$ and $\varpi^{1/m_i}\in
+k^{1/m_i}\Lambda_{\chi_{\lambda,m_i}}\subseteq k\Lambda_{\chi_{\lambda,m_i}}$.
+So $w_{ij}$ is algebraic over $\kbar(\cP,w_{\lambda a})$, and
+$e_{\chi_{\lambda,m_i}}(w_{ij})^{m_i}=e_{\psi_\lambda}(x_{ij})$ is algebraic over
+$\kbar(e_{\psi_\lambda}(x_{\lambda a}))=\kbar(\alpha_{\lambda a}^{m_{\lambda a}})$ by
+Lemma~\ref{lem:change}(c).  For the packets, Lemma~\ref{lem:change}(c) for
+$\chi_{\lambda,m_i}$ makes $\bY_{\chi_{\lambda,m_i}}(w_{ij})$ algebraic over the
+field generated by $\cP$, the endpoints, and the packets
+$\bY_{\chi_{\lambda,m_i}}(w_{\lambda a}^{m_{\lambda a}/m_i})$, and these are algebraic
+over $\kbar(\alpha_{\lambda a},\bY_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a}))$ by
+Lemma~\ref{lem:levels}.
+\end{proof}
+
+\subsection{Joint Kummer density}
+
+We keep the notation of Definition~\ref{def:normal} and let $\cF$ be as in
+Lemma~\ref{lem:reduce}.  Let $K\subset\Ci$ be finitely generated over $k$ and
+contain the coefficients of all modules in $\cF$, of the $\psi_\lambda$, of
+their endomorphisms and of the isogenies used, and the points
+$\alpha_{\lambda a}$.  Let $\rho$ be the representation of $G_K$ on the Tate
+modules of the modules of $\cF$, and for each retained $(\lambda,a)$ let
+$c_{\lambda a}\colon G_K\to T_T\chi_{\lambda,m_{\lambda a}}$ be the cocycle of the tower
+$e_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a}/\theta^l)$, $l\ge1$.  Put
+\[
+  \cV=\bigoplus_{\lambda,a}V_T\chi_{\lambda,m_{\lambda a}}\otimes_{\KT}\OmT,
+\]
+of dimension $R_*$.  After a finite extension of $K$, the Zariski closure
+$\widetilde H$ of the image of $\gamma\mapsto(\rho(\gamma),c(\gamma))$ in the
+semidirect product $\cG_{\rm amb}\ltimes\cV$ is connected; its image in
+$\cG_{\rm amb}$ is the group $H$ of $\cF$, because the image of $G_K$ in $G_{K_0}$
+has finite index.  Let $U_{\rm tr}=\{v\in\cV:(1,v)\in\widetilde H\}$, a closed
+subgroup of $\cV$, stable under $H$ by conjugation.
+
+For $\psi$ with separable endomorphism field, $E_\psi\otimes_k\OmT\cong\OmT^{s_\psi}$
+and $V_T\psi\otimes\OmT=\bigoplus_\eta V_{\psi,\eta}$ over the $k$-embeddings $\eta$
+of $E_\psi$ into $\OmT$; by Corollary~\ref{cor:open} each $V_{\psi,\eta}$ is an
+absolutely irreducible representation of every open subgroup of $G_K$.  For a
+representation $V$ over $\OmT$ and an integer $a$ we write $V^{[p^a]}$ for the
+representation whose matrices have their entries raised to the power $p^a$.
+
+For $\psi$ as above and a power $m$ of $p$ there is a bijection
+\begin{equation}\label{eq:Theta}
+  \Theta_m\colon T_T\psi\to T_T\chi_{\psi,m},\qquad
+  (y_j)_{j\ge1}\longmapsto\bigl(y_{ml}^{1/m}\bigr)_{l\ge1},
+\end{equation}
+since a $T$-power tower of $\chi_{\psi,m}$ is the subsequence of an $S$-power
+tower of $\psi^{[1/m]}$, and $m$-th roots carry $T$-towers of $\psi$ to $S$-towers
+of $\psi^{[1/m]}$.  It is additive, $G_K$-equivariant and a homeomorphism, but
+not $\OT$-linear: it is semilinear for $\sum c_nt^n\mapsto\sum c_n^{1/m}s^n$, where
+$T_T\chi_{\psi,m}$ is a module over $\Fq[[s]]$, $s^m=t$.  The same formula carries
+the $\psi$-towers above a point $y$ to $\chi_{\psi,m}$-towers above $y^{1/m}$, and
+the analytic towers $e_\psi(x/\theta^j)$ to the analytic towers
+$e_{\chi_{\psi,m}}(x^{1/m}/\theta^l)$.
+
+\begin{lemma}
+\label{lem:socle}
+%
+Let $\psi$ have separable endomorphism field and $m$ be a power of $p$.  Then
+$V_T\chi_{\psi,m}\otimes_{\KT}\OmT$ is a free module of rank $\rk\psi$ over
+$\OmT[\epsilon]/(\epsilon^m)$, compatibly with the Galois action, and each layer
+$\epsilon^iV/\epsilon^{i+1}V$, in particular the socle $\epsilon^{m-1}V$, is
+isomorphic to $(V_T\psi\otimes\OmT)^{[1/m]}=\bigoplus_\eta V_{\psi,\eta}^{[1/m]}$.
+\end{lemma}
+
+\begin{proof}
+As an $\Fq((s))$-space $V_T\chi_{\psi,m}$ is the $S$-adic rational Tate module of
+$\psi^{[1/m]}$, and $\Fq((s))\otimes_{\KT}\OmT=\OmT[s]/(s^m-t)
+\cong\OmT[\epsilon]/(\epsilon^m)$ with $s=t^{1/m}+\epsilon$.  By \eqref{eq:Theta},
+if $\rho_\psi(\gamma)$ has entries $a(t)=\sum c_nt^n$ in a basis of $T_T\psi$, then
+in the transported basis $\gamma$ acts on $T_T\chi_{\psi,m}$ by the matrix with
+entries $\sum c_n^{1/m}s^n$; modulo $\epsilon$ these become
+$\sum c_n^{1/m}t^{n/m}=a(t)^{1/m}$.  The action is
+$\OmT[\epsilon]/(\epsilon^m)$-linear, so multiplication by $\epsilon^i$ identifies
+the head with each layer.
+\end{proof}
+
+\begin{lemma}
+\label{lem:no-cross}
+%
+Let $\psi,\psi'$ be Drinfeld modules over $\kbar$ with separable endomorphism
+fields that are not isogenous over $\kbar$.  Then for no integers $a,b$, no
+embeddings $\eta,\eta'$ and no open subgroup of $G_K$ is there an isomorphism of
+representations $V_{\psi,\eta}^{[p^a]}\cong V_{\psi',\eta'}^{[p^b]}$.
+\end{lemma}
+
+\begin{proof}
+Twisting by a common power of the inverse Frobenius, which is legitimate over
+the perfect field $\OmT$, and interchanging the modules if necessary, we reach
+$V_{\psi,\eta}\cong V_{\psi',\eta'}^{[1/m]}$ with $m$ a power of $p$.  If $m=1$,
+projecting $V_T\psi\otimes\OmT$ to the summand $V_{\psi,\eta}$ and including the
+isomorphic image as a summand gives a nonzero intertwiner $V_T\psi\otimes\OmT\to
+V_T\psi'\otimes\OmT$, and Lemma~\ref{lem:intertwiner} gives an isogeny, a
+contradiction.  If $m>1$, Lemma~\ref{lem:socle} lets us include the image in the
+socle of $V_T\chi_{\psi',m}\otimes\OmT$, giving a nonzero intertwiner
+$V_T\psi\otimes\OmT\to V_T\chi_{\psi',m}\otimes\OmT$; by
+Lemma~\ref{lem:intertwiner} there is a nonzero morphism $\psi\to\chi_{\psi',m}$.
+A nonzero morphism identifies the stabilizers of the rational period spaces, so by
+Lemma~\ref{lem:normal}(b) $E_\psi=E_{\chi_{\psi',m}}=E_{\psi'}^{1/m}$, which contains
+$\theta^{1/m}$ and is not separable over $k$, a contradiction.
+\end{proof}
+
+\begin{lemma}
+\label{lem:central}
+%
+For every class $\lambda$ there is $z\in H(\OmT)$ which acts on every block
+$V_{i,\eta}$ of every module of $\cF$ as multiplication by a scalar $z_j\in\OmT^\times$,
+with $z_j\ne1$ for the blocks of the modules $\chi_{\lambda,m}$.
+\end{lemma}
+
+\begin{proof}
+With the notation of the proof of Theorem~\ref{thm:pure}, the central torus $Z_0$
+of $H_0$ lies in the product of the scalar tori of the reduced blocks and
+projects nontrivially to each of them, since each determinant $\delta_j$ is
+nontrivial on $H_0$ and trivial on its derived group.  Choose $z_0\in Z_0$ with
+all coordinates of the $\lambda$-blocks different from $1$, a $p^e$-th root
+$z_0'\in Z_0$ with $p^e$ at least every nilpotence length $m_i$, and a lift
+$g\in H$ of $z_0'$.  In each block $g$ is the scalar $z'_{0,j}$ plus a matrix with
+entries in the nilpotent ideal, and the two commute, so $g^{p^e}$ is the scalar
+$z_{0,j}$ in each block.  Put $z=g^{p^e}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:proj-full}
+%
+%
+%
+For every class $\lambda$, the projection of $U_{\rm tr}$ to the
+$\lambda$-part $\cV_\lambda=\bigoplus_aV_T\chi_{\lambda,m_{\lambda a}}\otimes\OmT$
+of $\cV$ is all of $\cV_\lambda$.
+\end{lemma}
+
+\begin{proof}
+The normalized endpoints $e_{\psi_\lambda}(x_{\lambda a})=\alpha_{\lambda a}^{m_{\lambda a}}$
+satisfy \eqref{eq:R-indep} for $\psi_\lambda$, since the $x_{\lambda a}$ are linearly
+independent over $E_\lambda$ modulo $k\Lambda_{\psi_\lambda}$.  By
+Lemma~\ref{lem:kummer} for $\psi_\lambda$, the Kummer cocycle of these endpoints,
+restricted to $N_\lambda=\ker\rho_{\psi_\lambda}$, has image containing an open
+lattice of $(V_T\psi_\lambda)^{d_\lambda}$.  By \eqref{eq:Theta} the group
+$N_\lambda$ acts trivially on every $T_T\chi_{\lambda,m}$, and the cocycles
+$c_{\lambda a}$ are the images of the Kummer cocycles under $\Theta_{m_{\lambda a}}$.
+So $\{\pr_\lambda c(\gamma):\gamma\in N_\lambda\}$ contains an open subgroup of
+$\bigoplus_aT_T\chi_{\lambda,m_{\lambda a}}$, hence an open lattice.
+
+Let $z$ be as in Lemma~\ref{lem:central} and $(z,v)\in\widetilde H$ a lift.  For
+$\gamma\in G_K$, $z$ commutes with $\rho(\gamma)$, and comparing the products of
+$(z,v)$ and $(\rho(\gamma),c(\gamma))$ in the two orders gives
+\[
+  (z-1)c(\gamma)-(\rho(\gamma)-1)v\in U_{\rm tr}.
+\]
+For $\gamma\in N_\lambda$ the second term has zero $\lambda$-projection.  Since
+$z-1$ is invertible on $\cV_\lambda$, the projection of $U_{\rm tr}$ to
+$\cV_\lambda$ contains the image of an open lattice under an invertible linear
+map; an open lattice contains a product of infinite sets in suitable linear
+coordinates, so this set is Zariski dense in $\cV_\lambda$.  The projection of
+the closed subgroup $U_{\rm tr}$ is closed.
+\end{proof}
+
+\begin{lemma}
+\label{lem:additive}
+%
+A proper Zariski-closed additive subgroup of a finite-dimensional vector space
+over an algebraically closed field of characteristic $p$ is contained in the
+zero set of a nonzero additive polynomial $\sum_{i,j}a_{ij}X_i^{p^j}$.
+\end{lemma}
+
+\begin{proof}
+Let $P\ne0$ be of least total degree vanishing on the subgroup $W$.  For
+$w\in W$, $P(X+w)-P(X)$ has smaller degree and vanishes on $W$, hence is zero.
+The coefficients of the monomials $X^\beta$, $\beta\ne0$, in
+$P(X+Y)-P(X)-P(Y)$ are polynomials in $Y$ of degree less than $\deg P$ vanishing
+on $W$, hence zero, and the remaining coefficient is zero as well; so $P$ is
+additive.  An additive polynomial is a sum of additive polynomials in the
+separate variables, and in one variable its exponents are powers of $p$.
+\end{proof}
+
+\begin{theorem}
+\label{thm:joint-kummer}
+%
+$U_{\rm tr}=\cV$.
+\end{theorem}
+
+\begin{proof}
+If not, by Lemma~\ref{lem:additive} the space of additive polynomials of degree
+at most some $p^J$ vanishing on $U_{\rm tr}$ is nonzero; it is an $H$-submodule of
+$\bigoplus_{j\le J}(\cV^\vee)^{[p^j]}$.  Let $\cM$ be a simple submodule.  It is
+not supported on the coordinates of a single class $\lambda$, since a nonzero
+additive polynomial in the $\lambda$-coordinates alone would vanish on
+$\pr_\lambda U_{\rm tr}=\cV_\lambda$ (Lemma~\ref{lem:proj-full}).  So $\cM$ has
+nonzero projections to two different classes $\lambda\ne\lambda'$, and as $\cM$ is
+simple these are isomorphic to $\cM$: the duals of the two $\lambda$-parts, after
+Frobenius twists, share a simple constituent.  By Lemma~\ref{lem:socle} the
+simple constituents of $V_T\chi_{\lambda,m}\otimes\OmT$ are the
+$V_{\psi_\lambda,\eta}^{[1/m]}$; so after dualizing we obtain an isomorphism
+$V_{\psi_\lambda,\eta}^{[p^a]}\cong V_{\psi_{\lambda'},\eta'}^{[p^b]}$ of
+representations of an open subgroup of $G_K$, against Lemma~\ref{lem:no-cross}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:joint-rank}
+%
+Let $U$ be the tuple of the matrices $U_\chi$, $\chi\in\cF$, and $J$ the tuple of
+the columns $\bG^{\chi_{\lambda,m_{\lambda a}}}_{w_{\lambda a}}$.  Then
+$\trdeg_{\Ci(t)}\Ci(t)(U,J)=g_*+R_*$.
+\end{proposition}
+
+\begin{proof}
+The upper bound is Theorem~\ref{thm:pure} and the count of the $R_*$ entries of
+$J$.  By Lemma~\ref{lem:tower}, $\gamma U=U\rho(\gamma)$ and
+$\gamma J_{\lambda a}=J_{\lambda a}+U_{\chi_{\lambda,m_{\lambda a}}}c_{\lambda a}(\gamma)$.
+As in Lemma~\ref{lem:orbit}, the ideal of relations of $(U,J)$ is generated over a
+finite separable extension of $K$, so the locus of $(U,J)$, extended to an
+algebraic closure of $\Ci((t))$, contains $(Uh,J+Uv)$ for all $(h,v)\in\widetilde
+H$, where $Uv$ means the tuple of the $U_{\chi_{\lambda,m_{\lambda a}}}v_{\lambda a}$.
+By Theorem~\ref{thm:joint-kummer}, $\dim\widetilde H=\dim H+\dim\cV=g_*+R_*$, and
+the map $(h,v)\mapsto(Uh,J+Uv)$ is injective.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:D}}
+%
+
+By Lemma~\ref{lem:reduce}(a) and Theorem~\ref{thm:pure} applied to $\cF$,
+$\trdeg_{\kbar}\cP=g_*$.  Apply \eqref{eq:P7-ineq} with $X_0=X$ to the direct sum
+of the systems of Proposition~\ref{prop:system} for the pure columns of the
+modules of $\cF$, with endpoints $0$, and for the retained columns
+$\bG^{\chi_{\lambda,m_{\lambda a}}}_{w_{\lambda a}}$, with endpoints
+$\alpha_{\lambda a}$.  By Proposition~\ref{prop:system}, applied to each block, the
+marking is good, the branch value is the ordinary value, and the matrices give a
+regular parameter presentation; by Proposition~\ref{prop:joint-rank},
+$D=g_*+R_*$.  Since the coefficients of the modules are algebraic over $k$, and
+by Lemma~\ref{lem:anderson}(e), $\dim X-1$ is the transcendence degree over $k$ of
+$k(\cP,\alpha_{\lambda a},\bY_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a}))$, and
+\eqref{eq:P7-ineq} gives
+\begin{equation}\label{eq:full-family}
+  \trdeg_kk\bigl(\cP,\alpha_{\lambda a},
+  \bY_{\chi_{\lambda,m_{\lambda a}}}(w_{\lambda a})\bigr)\ge g_*+R_* .
+\end{equation}
+By Lemma~\ref{lem:reduce}(c) this is the bound with quasi-logarithms.  The
+packet of the retained argument $(\lambda,a)$ has $n_\lambda m_{\lambda a}$ entries,
+the argument $w_{\lambda a}$ and $n_\lambda m_{\lambda a}-1$ quasi-logarithms;
+forgetting all the quasi-logarithms, $R_*-d_*$ coordinates in all, and none of the
+quasi-periods, gives $\trdeg_kk(\cP,\alpha_{\lambda a},w_{\lambda a})\ge g_*+d_*$,
+which is the first bound by Lemma~\ref{lem:reduce}(b).  The case of separable
+endomorphism fields and pairwise non-isogenous modules was noted after
+Definition~\ref{def:normal}.
+
+\emph{Sharpness.}  If all $u_{ij}$ are algebraic over $k$, then so are the
+$w_{\lambda a}$, and by Lemma~\ref{lem:reduce} the two fields are, up to algebraic
+extension, generated over $\cP$ by the $d_*$ numbers $\alpha_{\lambda a}$, and by the
+$R_*$ numbers $\alpha_{\lambda a}$ and quasi-logarithms
+$F_{\chi_{\lambda,m_{\lambda a}},\ell}(w_{\lambda a})$; so both bounds are equalities.
+\qed
+
+\subsection{Modules without extra endomorphisms}
+\label{subsec:thmE}
+%
+%
+%
+
+We use two facts from the theory of algebraic groups over an algebraically
+closed field $\Omega$ of characteristic $p$.
+
+\begin{fact}
+\label{fact:goursat}
+%
+Let $S_1,\dots,S_n$ be nonabelian simple groups and $G\subseteq\prod_iS_i$ a
+subgroup projecting onto every $S_i$.  If $G\ne\prod_iS_i$, there are $i\ne l$
+such that the projection of $G$ to $S_i\times S_l$ is the graph of an isomorphism
+$S_i\to S_l$.
+\end{fact}
+
+\begin{fact}
+\label{fact:borel-tits}
+%
+For $h,h'\ge2$, an isomorphism of abstract groups $\PGL_h(\Omega)\to\PGL_{h'}(\Omega)$
+whose graph is Zariski closed exists only for $h=h'$, and is then, up to
+conjugation, of the form $g\mapsto g^{[p^e]}$ or $g\mapsto(g^{-\mathsf t})^{[p^e]}$
+for some $e\in\mathbb Z$, where $[p^e]$ raises the matrix entries to the power
+$p^e$ \cite{BT73}.
+\end{fact}
+
+For $h=2$ this is proved in Lemma~\ref{lem:pgl2-graph} below, and there the
+transpose-inverse is inner.
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+Let $\phi_1,\dots,\phi_n$ be pairwise non-isogenous with $\End(\phi_i)=A$, so that
+$E_{\phi_i}=k$, $s_i=1$, the normalized classes are the single modules, and
+$d_*=\sum_id_{\phi_i}(u_{i\bullet})$.  We show $g_*=1+\sum_i(r_i^2-1)$; the rest
+follows from Theorem~\ref{thm:D}.  Let $K\supseteq K_0$ be finitely generated, as
+above, and also contain the coefficients of the Carlitz module and the elements
+$f_i$ below; replace $K$ by a finite extension so that the closure of $\rho(G_K)$ is
+the connected group $H$.
+
+\emph{Upper bound: the determinant characters agree.}  Let
+$c_i=(-1)^{r_i-1}\kappa_{i,r_i}^{-q}$ and $f_i\in\kbar^\times$ with
+$f_i^{q-1}=c_i$.  As in Remark~\ref{rem:legendre}, $\det U_{\phi_i}/(f_iG_C)$ is a
+nonzero element of $\QT$.  By Lemma~\ref{lem:tower}, for $\gamma\in G_K$,
+$\gamma\det U_{\phi_i}=\det U_{\phi_i}\det\rho_i(\gamma)$ and
+$\gamma(f_iG_C)=f_iG_C\,\rho_C(\gamma)$, while $\gamma$ fixes the element of $\QT$.
+Hence $\det\rho_i(\gamma)=\rho_C(\gamma)$ for every $i$, and $H$ lies in the group
+$\{(g_i):\det g_1=\dots=\det g_n\}$, of dimension $1+\sum_i(r_i^2-1)$.
+
+\emph{The determinant has dense image.}  If $\rho_C^b$ were trivial on an open
+subgroup for some $b\ne0$, then $G_C^b$ would have its coefficients in a finite
+extension $K_1$ of $K$ and satisfy $\sigma(G_C^b)=(t-\theta^q)^bG_C^b$, and
+Lemma~\ref{lem:descent} would give a nonzero $y\in K'(t)$ with
+$\sigma y=(t-\theta^q)^by$.  The order of $y$ at the points of the orbit of
+$\theta$ would then change by $b$ across one edge of the orbit and be constant
+elsewhere, as in Remark~\ref{rem:descent-sharp}, which is impossible.  So the
+image of $\rho_C$ has Zariski closure $\Gm$.  (This also follows from the theorem
+of Carlitz and Hayes.)
+
+\emph{The projective parts are independent.}  For the indices with $r_i\ge2$,
+$H$ maps onto every $\PGL_{r_i}$, by Corollary~\ref{cor:open}.  Suppose its image
+in $\prod_{r_i\ge2}\PGL_{r_i}(\OmT)$ is not the full product.  By
+Fact~\ref{fact:goursat}, applied to these simple groups, two factors $i\ne l$ are
+linked by the graph of an isomorphism, which is Zariski closed, being the image
+of $H$; by Fact~\ref{fact:borel-tits}, $r_i=r_l=h$ and, after conjugation and
+twisting both sides by Frobenius powers, the projective images of $\rho_i^{[p^a]}$
+and of $\rho_l^{[p^b]}$ or of its contragredient coincide.  The representation
+$\cT(V)=V^{\otimes h}\otimes(\det V)^{-1}$ factors through $\PGL_h$, so we obtain an
+isomorphism of representations of $G_K$ over $\OmT$ between
+$\cT(V_i)^{[p^a]}$ and $\cT(V_l)^{[p^b]}$ or $\cT(V_l^\vee)^{[p^b]}$, and as in
+Lemma~\ref{lem:intertwiner} an invertible intertwiner $D$ over $\KT$.  The matrix
+$Z=\cT(U_{\phi_l})^{p^b}D\,(\cT(U_{\phi_i})^{p^a})^{-1}$ (respectively with
+$\cT(U_{\phi_l}^{-\mathsf t})$), where powers of matrices are entrywise, is fixed
+by $G_K$, has coefficients in $K$, and satisfies
+$\sigma Z=\cA_2Z\cA_1^{-1}$ with $\cA_1=\cT(\cA_{\phi_i})^{p^a}$ and
+$\cA_2=\cT(\cA_{\phi_l})^{p^b}$ (respectively $\cT(\cA_{\phi_l}^{-\mathsf t})^{p^b}$),
+rational and regular at $t=0$.  By Lemma~\ref{lem:descent},
+$Z=\sum_\ell c_\ell Z_\ell$ with rational $Z_\ell$ satisfying the same equation; since
+$\det Z\ne0$, the polynomial $\det(\sum_\ell x_\ell Z_\ell)$ is not identically zero,
+and as $\QT$ is infinite we find $x_\ell\in\QT$ with $Z_0=\sum_\ell x_\ell Z_\ell$
+invertible and $\sigma Z_0=\cA_2Z_0\cA_1^{-1}$.
+
+Compare elementary divisors on the orbit of $\theta$.  The matrices $\cA_1,\cA_2$
+are polynomial in $t$ with determinant a constant times a power of $t-\theta^q$,
+so they are invertible over the local ring at every finite point other than
+$\theta^q$.  From $\sigma Z_0=\cA_2Z_0\cA_1^{-1}$, the elementary divisors of $Z_0$
+at $P^q$ equal those at $P$ whenever $P\ne\theta$.  Since $Z_0$ is rational, its
+elementary divisors vanish at all but finitely many points, and propagating
+along the orbit from both ends shows that $Z_0$ is invertible over the local rings
+at $\theta$ and at $\theta^q$; so is $\sigma Z_0$ at $\theta^q$.  Hence
+$\cA_1$ and $\cA_2$ have the same elementary divisors at $\theta^q$.  The companion
+matrix $\cA_{\phi}$ has elementary exponents $(0,\dots,0,1)$ at $\theta^q$, since its
+first $r-1$ rows are independent and its determinant has a simple zero there.
+Hence $\cT(\cA_\phi)$ has extreme exponents $-1$ and $h-1$, $\cT(\cA_\phi^{-\mathsf t})$
+has extreme exponents $1-h$ and $1$, and the entrywise power $p^a$ multiplies all
+exponents by $p^a$.  In the first case this forces $a=b$.  In the second it forces
+$p^a=(h-1)p^b$ and $p^b=(h-1)p^a$, so $h=2$, where the contragredient is inner.
+So after cancelling the common Frobenius power, which is legitimate over the
+perfect field $\OmT$, the projective representations of $\rho_i$ and $\rho_l$ are
+conjugate: $\rho_l(\gamma)=\omega(\gamma)Q\rho_i(\gamma)Q^{-1}$ with a scalar
+character $\omega$.  Taking determinants and using the upper bound step,
+$\omega^h=1$, so $\omega$ is trivial on an open subgroup, where $\rho_i$ and $\rho_l$
+are then isomorphic over $\OmT$.  Lemma~\ref{lem:intertwiner} gives an isogeny
+$\phi_i\to\phi_l$, a contradiction.
+
+\emph{Conclusion.}  The image of $H$ in $\prod_{r_i\ge2}\PGL_{r_i}$ is the full
+product.  Lifting elements supported in a single factor, whose components in the
+other factors are scalars, and taking commutators shows that $H$ contains
+$\prod_{r_i\ge2}\SL_{r_i}$, since the commutators of lifts of elements of
+$\PGL_h$ generate $\SL_h$.  Together with the density of the common determinant,
+$\dim H\ge\sum_i(r_i^2-1)+1$.
+\end{proof}
+
+At most one of the $\phi_i$ in Theorem~\ref{thm:E} has rank one, since every Drinfeld
+module of rank one over $\kbar$ is isomorphic to the Carlitz module.  For one
+module the theorem is $g_*=r^2$, the case $s=1$ of Proposition~\ref{prop:periods}.
+
+%
+\section{The Drinfeld modular function}
+\label{sec:modular}
+%
+%
+%
+%
+%
+%
+%
+
+In this section the proofs use, besides Theorem~A of \cite{Bak26a}, Pink's
+theorem (Fact~\ref{fact:pink}) and the results of Sections~\ref{sec:prelim}
+to~\ref{sec:families}, the following standard inputs: the analytic theory of the
+Drinfeld upper half-plane and of the lattices $A+Az$ \cite{Gek88,Gos96}, and local
+analytic geometry over $\Ci$, namely the implicit function theorem, the identity
+theorem, and the facts that an analytic germ cut out in an analytic germ of
+dimension $d$ by $\ell$ equations has every irreducible component of dimension at
+least $d-\ell$, and that the local analytic dimension of an algebraic variety at a
+$\Ci$-point equals its algebraic dimension \cite{BGR84}.  %
+
+\subsection{Normalized rank-two modules}
+
+For $z\in\Omega$ the lattice $\Lambda_z=A+Az$ is discrete of rank two, and its
+Drinfeld module is $\theta+g(z)\tau+\Delta(z)\tau^2$ with $g,\Delta$ analytic on
+$\Omega$ and $\Delta$ nowhere zero; $j=g^{q+1}/\Delta$.  Near a given point choose
+an analytic $c(z)$ with $c^{q^2-1}=\Delta(z)$, possible because $q^2-1$ is prime
+to $p$.  The lattice $c\Lambda_z$ has the module
+\[
+  \phi_b=\theta+b\tau+\tau^2,\qquad b=b(z)=g(z)c(z)^{1-q},\qquad
+  b^{q+1}=j(z),
+\]
+with the period basis $\lambda=c$, $\mu=cz$.  For $b\in\Ci$ we write $e_b$,
+$F_{b,1}$ for the exponential and the quasi-periodic function of $\phi_b$, and
+for a period $\omega$ put $\eta_\omega=F_{b,1}(\omega)$, $\eta=\eta_\lambda$,
+$\nu=\eta_\mu$.
+
+\begin{lemma}
+\label{lem:normalized}
+%
+Let $z\in\Omega$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\End(\phi_{b(z)})=A$ if and only if $z$ is not quadratic over $k$.
+\item For non-quadratic $z,z'\in\Omega$ the modules $\phi_{b(z)}$, $\phi_{b(z')}$
+are isogenous if and only if $z'=\gamma z$ for some $\gamma\in\GL_2(k)$.
+\item If $z$ is not quadratic, then $b(z)\ne0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:normal}(b), $E_{\phi_b}$ is the stabilizer of $k+kz$ in $\Ci$.  If
+$x\notin k$ stabilizes it, then $x=a+\beta z$ and $xz=c'+dz$ with $a,\beta,c',d\in k$
+and $\beta\ne0$, so $\beta z^2+(a-d)z-c'=0$; conversely, if $z$ is quadratic,
+$k(z)$ stabilizes $k+kz$.  If $E_{\phi_b}=k$, then $\End(\phi_b)=A$, since it is
+integral over the integrally closed ring $A$.  This gives (a).  By
+Fact~\ref{fact:unif}(b), isogenous modules have homothetic rational period
+spaces, and $x(k+kz)=k+kz'$ means $z=\gamma z'$ with $\gamma\in\GL_2(k)$; this gives
+(b).  If $b=0$, then $\phi_b=\theta+\tau^2$ has endomorphisms by $\mathbb F_{q^2}$
+(Proposition~\ref{prop:counter1}), so $z$ is quadratic by (a).
+\end{proof}
+
+Write $U_b=(\bG_\lambda\ \bG_\mu)$, with $\bG=(f^{(1)},f^{(2)})^{\mathsf t}$ for
+$\phi_b$, and $\cA_b=\begin{pmatrix}0&1\\t-\theta^q&-b^q\end{pmatrix}$.  Then
+$\sigma U_b=\cA_bU_b$, and by Lemma~\ref{lem:anderson}(d), with $e_b(\omega)=0$,
+\begin{equation}\label{eq:Ub-theta}
+  U_b(\theta)=\begin{pmatrix}\eta&\nu\\-\lambda-b\eta&-\mu-b\nu\end{pmatrix},
+  \qquad k\bigl(b,U_b(\theta)\bigr)=k(b,\lambda,\mu,\eta,\nu).
+\end{equation}
+
+\begin{lemma}
+\label{lem:legendre2}
+%
+%
+Put $L=\lambda\nu-\mu\eta$.  Then $L=\det U_b(\theta)=\kappa\pit$ with
+$\kappa\in\kbar^\times$, and for two modules $\phi_b,\phi_{b'}$ the quotient
+$\det U_b/\det U_{b'}$ lies in $\QT^\times$.  If the period basis is continued
+analytically as $b$ varies, $\kappa$ is locally constant.
+\end{lemma}
+
+\begin{proof}
+The first equality is \eqref{eq:Ub-theta}.  By Remark~\ref{rem:legendre},
+$\det U_b=c_0Q_b(t)G_C$ with $c_0^{q-1}=-1$ and $Q_b\in\QT^\times$; evaluating at
+$\theta$ gives $L=-c_0Q_b(\theta)\pit$, and $Q_b(\theta)\in k^\times$.  The Laurent
+coefficients of $Q_b$ lie in $\Fq$ and depend analytically on $b$ along the
+continued basis, so they are locally constant.
+\end{proof}
+
+\emph{Continuation in the coefficient.}  The coefficients $c_l(b)$ of
+$e_b(x)=\sum_lc_l(b)x^{q^l}$ are determined by
+$(\theta^{q^l}-\theta)c_l=bc_{l-1}^q+c_{l-2}^{q^2}$, and the series converge locally
+uniformly in $b$.  Since $\partial_xe_b(x)=1$, a period $\omega$ of $\phi_b$
+continues by the implicit function theorem to an analytic family $\omega(b')$ of
+periods of $\phi_{b'}$ for $b'$ near $b$.  Since
+$f_\omega(t)=\sum_lc_l(b)\omega^{q^l}/(\theta^{q^l}-t)$ for $|t|<|\theta|$, the
+twisted functions $f^{(j)}_{\omega(b')}$, $j\ge1$, depend analytically on $b'$,
+uniformly on the closed disc of radius $|\theta|$.  Consequently the estimate in
+the proof of Proposition~\ref{prop:system}(b) holds uniformly for $b'$ near $b$,
+and the branch of the system $\sigma U=\cA_{b'}U$ defined by the local Frobenius
+continuation at the parameter $b'$ is $U_{b'}$, built from the continued periods.
+
+\subsection{The jet of the modular function in period coordinates}
+
+\begin{lemma}
+\label{lem:deform}
+%
+There are $A_b(u),B_b(u)\in k(b)[[u]]$ with $A_b(0)=1$, $B_b(0)=0$, $[u]A_b=0$ and
+$[u]B_b=-1$, such that for every period $\omega$ of $\phi_b$, continued
+analytically,
+\[
+  \omega(b+u)=A_b(u)\,\omega+B_b(u)\,\eta_\omega .
+\]
+\end{lemma}
+
+\begin{proof}
+Write $f_{\omega(b+u)}(t)=\sum_{m\ge0}F_m(t)u^m$ for the generating function of the
+continued period on $\phi_{b+u}$.  Its coefficient twist sends $u^a$ to $u^{qa}$, so
+the identity $(t-\theta)f_\omega=bf^{(1)}_\omega+f^{(2)}_\omega$ of
+Lemma~\ref{lem:anderson}(b) on $\phi_{b+u}$ gives
+\[
+  (t-\theta)F_m=b\,\mathbf 1_{q\mid m}F_{m/q}^{(1)}
+  +\mathbf 1_{q\mid m-1}F_{(m-1)/q}^{(1)}+\mathbf 1_{q^2\mid m}F_{m/q^2}^{(2)},
+\]
+and for $m\ge1$ the indices on the right are smaller than $m$.  By induction,
+each positive twist of each $F_m$ is a combination of positive twists of
+$F_0=f_\omega$ with coefficients rational in $t$ and $b$ over $k$ and regular at
+$t=\theta$, and each $F_m$, $m\ge1$, is $(t-\theta)^{-1}$ times such a
+combination.  Since $\omega=\lim_{t\to\theta}(\theta-t)f_\omega(t)$, the coefficient of
+$u^m$ in $\omega(b+u)$ is the value at $\theta$ of $(\theta-t)F_m$, a $k(b)$-linear
+combination of values $F_{b,j}(\omega)=f^{(j)}_\omega(\theta)$, $j\ge1$.  These lie in
+$k(b)\omega+k(b)\eta_\omega$, by Lemma~\ref{lem:anderson}(d) and the twists of the
+identity above at $t=\theta$, and the coefficients do not depend on $\omega$.  For
+$m=1$, $(t-\theta)F_1=F_0^{(1)}$, which gives $[u]\omega(b+u)=-\eta_\omega$.
+\end{proof}
+
+For $q=2$ the recursion gives $F_2=bF_0^{(2)}/((t-\theta)(t-\theta^q))$ and
+$[u^2]B_b=-b^2/(\theta^q-\theta)$, while for $q>2$, $F_2=0$; the extra term in
+characteristic two is genuine, and the proof does not use its vanishing.
+
+Put $X=\eta/\lambda$, $R=\lambda^2/(s_0L)$ and $T_b(u)=B_b(u)/A_b(u)=-u+O(u^2)$.
+Applying Lemma~\ref{lem:deform} to $\lambda$ and $\mu$ and taking the ratio gives
+\begin{equation}\label{eq:ratio}
+  z(b+u)-z(b)=\frac{L}{\lambda^2}\,\frac{T_b(u)}{1+XT_b(u)},\qquad
+  \frac{dz}{db}=-\frac{L}{\lambda^2}\ne0 ,
+\end{equation}
+so $b$ is a local analytic coordinate on $\Omega$, and the two constructions
+$z\mapsto b(z)$ and $b\mapsto z(b)=\mu(b)/\lambda(b)$ are inverse local branches.
+
+\begin{proposition}
+\label{prop:jet}
+%
+Define $C_\ell(b)\in k(b)$ by $(b+T_b^{-1}(V))^{q+1}=b^{q+1}+\sum_{\ell\ge1}C_\ell(b)V^\ell$,
+where $T_b^{-1}$ is the compositional inverse, so that $C_1=-b^q$.  Then for every
+$m\ge1$
+\[
+  J_m(z)=R^mP_m(b,X),\qquad
+  P_m(b,X)=\sum_{\ell=1}^m\binom{m-1}{\ell-1}C_\ell(b)X^{m-\ell},
+\]
+a polynomial of degree $m-1$ in $X$ with leading coefficient $-b^q$.  In
+particular $J_1=-b^qR$, and every $J_m$ is algebraic over $k(j,J_1,J_2)$.
+\end{proposition}
+
+\begin{proof}
+Put $w=z+\epsilon/s_0$ and let $u$ be the corresponding increment of $b$.  By
+\eqref{eq:ratio}, $\epsilon/s_0=(L/\lambda^2)T/(1+XT)$ with $T=T_b(u)$, that is,
+$T=R\epsilon/(1-XR\epsilon)$.  Hence
+$j(w)=(b+T_b^{-1}(T))^{q+1}=b^{q+1}+\sum_\ell C_\ell(b)\,(R\epsilon)^\ell
+(1-XR\epsilon)^{-\ell}$, and the coefficient of $\epsilon^m$ is
+$R^m\sum_\ell\binom{m-1}{m-\ell}C_\ell X^{m-\ell}$.  Since $J_m(z)$ is the coefficient
+of $\epsilon^m$ in $j(z+\epsilon/s_0)$, this is the formula.  The leading coefficient
+in $X$ comes from $\ell=1$.  From $J_1$ and $J_2=R^2(-b^qX+C_2(b))$ one recovers $R$
+and $X$ over $k(b,J_1,J_2)$, and $b$ is algebraic over $k(j)$.
+\end{proof}
+
+For $1\le m<q$ the formula is $J_m=-b^qR^mX^{m-1}$; so for $q>3$,
+$J_1J_3=J_2^2$, and the higher Hasse derivatives are not independent.
+
+\begin{lemma}
+\label{lem:coord}
+%
+Let $z\in\Omega^n$ be free, $m_i\ge2$, and let
+$\mathcal J_i=(j(z_i),J_1(z_i),J_{m_i}(z_i))$.  Write
+$\mathbf P_i=(b_i,\lambda_i,\mu_i,\eta_i,\nu_i)$ and $L_i=\kappa_i\pit$ as in
+Lemma~\ref{lem:legendre2}.  Then
+$\kbar(\pit,z,\mathcal J_1,\dots,\mathcal J_n)^{\rm alg}
+=\kbar(\mathbf P_1,\dots,\mathbf P_n)^{\rm alg}$.  More precisely, on the open set of
+the space of tuples $(\mathbf P_i)_i,\Pi$ satisfying
+$\lambda_i\nu_i-\mu_i\eta_i=\kappa_i\Pi$ where $b_i,\lambda_i,\Pi$ and $J_1$ are
+invertible, the map
+\[
+  \alpha\colon\bigl((\mathbf P_i)_i,\Pi\bigr)\longmapsto
+  \Bigl(\Pi,\ \bigl(\mu_i/\lambda_i,\ b_i^{q+1},\ -b_i^qR_i,\
+  R_i^{m_i}P_{m_i}(b_i,\eta_i/\lambda_i)\bigr)_i\Bigr),
+  \qquad R_i=\frac{\lambda_i^2}{s_0\kappa_i\Pi},
+\]
+where $s_0$ is read as $1$ or as $-\Pi$ according to the normalization, is finite,
+and it sends the actual tuple to $(\pit,z,\mathcal J)$.  In particular
+$\trdeg_kk(b,U_{b_i}(\theta):i)=\trdeg_kk(\pit,z,\mathcal J_1,\dots,\mathcal J_n)$.
+\end{lemma}
+
+\begin{proof}
+The inverse steps are $b_i^{q+1}=j_i$, $R_i=-J_{1,i}/b_i^q$,
+$\lambda_i^2=s_0\kappa_i\Pi R_i$, $P_{m_i}(b_i,X_i)=J_{m_i,i}/R_i^{m_i}$, which is an
+equation of degree $m_i-1\ge1$ in $X_i$ with invertible leading coefficient, and
+$\mu_i=z_i\lambda_i$, $\eta_i=X_i\lambda_i$, $\nu_i=z_i\eta_i+\kappa_i\Pi/\lambda_i$.
+Each is integral over the previous coordinates on the given open set, so $\alpha$ is
+finite.  The analytic parametrizations agree by \eqref{eq:ratio} and
+Proposition~\ref{prop:jet}, and $\kappa_i$ is locally constant by
+Lemma~\ref{lem:legendre2}.  The last assertion follows with
+\eqref{eq:Ub-theta}.
+\end{proof}
+
+In characteristic two the step $\lambda_i^2=s_0\kappa_i\Pi R_i$ is purely inseparable;
+only its finiteness is used.
+
+\subsection{Joint monodromy}
+
+\begin{lemma}
+\label{lem:pgl2-graph}
+%
+Let $\Omega'$ be an algebraically closed field of characteristic $p$ and
+$\alpha$ an automorphism of the abstract group $\PGL_2(\Omega')$ whose graph is
+Zariski closed.  Then, after composing with an inner automorphism and possibly
+replacing $\alpha$ by $\alpha^{-1}$, $\alpha$ is $g\mapsto g^{[p^e]}$ for some $e\ge0$.
+\end{lemma}
+
+\begin{proof}
+The nontrivial elements of order $p$ are the nontrivial unipotent elements; each
+fixes a unique point of $\PP^1(\Omega')$, and its centralizer is the root group at
+that point.  So $\alpha$ permutes the root groups, which gives a permutation $\pi$ of
+$\PP^1(\Omega')$ with $\alpha(g)\pi(x)=\pi(gx)$.  After an inner automorphism $\pi$
+fixes $\infty,0,1$.  The translations show that $\pi$ is additive on $\Omega'$ and
+the diagonal group that it is multiplicative; so $\pi|_{\Omega'}$ is a field
+automorphism $\varsigma$, and since $\PGL_2$ acts faithfully on $\PP^1$, $\alpha$ is
+entrywise $\varsigma$.  The graph of $\varsigma$, the intersection of the graph of
+$\alpha$ with the product of the translation groups, is closed in $\Aff^2$ and not
+dense, since it has one point over each first coordinate; so a nonzero polynomial
+relation $\sum c_{ab}x^a\varsigma(x)^b=0$ holds on $\Omega'$.  By the linear
+independence of distinct characters of $\Omega'^\times$, two of the characters
+$x^a\varsigma(x)^b$ coincide, so $\varsigma(x)^d=x^c$ for nonzero integers $c,d$,
+which we may take coprime because $\Omega'^\times$ is divisible.  Comparing orders of
+roots of unity of prime order $\ell\ne p$ shows that $c$ and $d$ are prime to every
+such $\ell$, so they are $\pm$ powers of $p$; and $c/d<0$ is impossible because
+$\varsigma$ is additive.  So $\varsigma(x)=x^{p^e}$ with $e\in\mathbb Z$.
+\end{proof}
+
+\begin{proposition}
+\label{prop:monodromy}
+%
+Let $z\in\Omega^n$ be free, $b_i=b(z_i)$, and let $K\subset\Ci$ be finitely
+generated over $k$ and contain the $b_i$.  Let $H$ be the identity component of the
+Zariski closure of the image of $G_K$ in $\prod_i\GL_2(\KT)$ on the Tate modules of
+the $\phi_{b_i}$.  Then $\dim H=3n+1$, and
+\[
+  D=\trdeg_{\Ci(t)}\Ci(t)\bigl(U_{b_1},\dots,U_{b_n}\bigr)=3n+1 .
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:normalized}, $\End(\phi_{b_i})=A$ and the $\phi_{b_i}$ are pairwise
+non-isogenous.  By Fact~\ref{fact:pink}, each $\rho_i(G_K)$ is open in $\GL_2(\OT)$,
+so $H$ maps onto every $\GL_2$, and its image in $\prod_i\PGL_2(\OmT)$ is a
+subdirect product of copies of the simple group $\PGL_2(\OmT)$.  By
+Lemma~\ref{lem:legendre2} and Lemma~\ref{lem:tower}, $\det\rho_i=\det\rho_l$ for all
+$i,l$.
+
+Suppose the projective image is not the full product.  By
+Fact~\ref{fact:goursat} two factors $i\ne l$ are linked by an isomorphism with
+closed graph, and by Lemma~\ref{lem:pgl2-graph}, after conjugation and possibly
+interchanging $i$ and $l$, the projective image of $\rho_l$ is that of $\rho_i$
+with entries raised to the power $p^e$, $e\ge0$.  The function
+$\upsilon(M)=(\tr M)^2/\det M$ is invariant under scalars and conjugation and
+satisfies $\upsilon(M^{[p^e]})=\upsilon(M)^{p^e}$.  If $e>0$, every value of $\upsilon$ on
+$\rho_l(G_K)$ lies in $\KT^p=\Fq((t^p))$.  But $\rho_l(G_K)$ is open in $\GL_2(\OT)$
+and so contains $D_a=\diag(1+t^a,1)$ for all large $a$; take $a$ prime to $p$.  Then
+$\upsilon(D_a)=4+t^{2a}/(1+t^a)$; for $p\ne2$ its first nonconstant exponent is $2a$,
+and for $p=2$ the coefficient of $t^{3a}$ is $1$ and $3a$ is odd; in both cases
+$\upsilon(D_a)\notin\KT^p$.  So $e=0$, and $\rho_l(\gamma)=\omega(\gamma)Q\rho_i(\gamma)Q^{-1}$
+with a scalar character $\omega$ and $Q\in\GL_2(\OmT)$.  Taking determinants,
+$\omega^2=1$, so $\omega$ is trivial on an open subgroup, where $\rho_i$ and $\rho_l$
+are isomorphic over $\OmT$; by Lemma~\ref{lem:intertwiner}, $\phi_{b_i}$ and
+$\phi_{b_l}$ are isogenous, a contradiction.
+
+Hence the projective image is the full product, and as at the end of the proof of
+Theorem~\ref{thm:E}, $H\supseteq\SL_2^n$.  The common determinant has open, hence
+Zariski dense, image in $\Gm$.  So $H=\{(g_i):\det g_1=\dots=\det g_n\}$ and
+$\dim H=3n+1$.  By Lemma~\ref{lem:orbit}, $D\ge3n+1$; and by
+Lemma~\ref{lem:legendre2} the $n-1$ quotients $\det U_{b_i}/\det U_{b_1}$ lie in
+$\QT$, which gives $D\le4n-(n-1)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:F}}
+
+\begin{lemma}
+\label{lem:all-loci}
+%
+Let $B\subset\Ci$ be an algebraically closed field, $W\subseteq\Ci^n$ open, and
+$G\colon W\to\Ci^N$ analytic; put $x=(z,G(z))$ for a point $z\in W$, and
+$X=\Loc_B(x)$.  Suppose that the germ at $z$ of $\{w:(w,G(w))\in X\}$ has dimension
+$\dim X-N$.  Then for every irreducible variety $V$ over $B$ containing $x$, every
+local irreducible component through $z$ of $\{w:(w,G(w))\in V\}$ has dimension
+$\dim V-N$.
+\end{lemma}
+
+\begin{proof}
+The set $\{w:(w,G(w))\in V\}$ is isomorphic to the intersection of the germ of $V$ at
+$x$, of dimension $\dim V$, with the $N$ equations $y=G(w)$; so every component has
+dimension at least $\dim V-N$.  Conversely, let $c=\dim V-\dim X$ and choose
+$c$ regular functions on a neighbourhood of the generic point of $X$ in $V$ forming
+a system of parameters there; their common zero set near the generic point is $X$,
+and since $x$ is generic over $B$ in $X$, it lies on no other component, so the
+common zero set is $X$ near $x$.  On a component of dimension $e$ through $z$ the $c$
+functions cut out a germ of dimension at least $e-c$, contained in
+$\{w:(w,G(w))\in X\}$; so $e-c\le\dim X-N$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+(a) Let $b_i=b(z_i)$ and $Y_i=U_{b_i}(\theta)$, let
+$\xi=(\theta,b_1,\dots,b_n,Y_1,\dots,Y_n)$ and $X=\Loc_{\Fq}(\xi)$.  The direct sum of the
+systems $\sigma U=\cA_{b_i}U$ has good marking $\theta$, its branch value is
+$(Y_i)_i$, and its branch at nearby parameters is the continued comparison
+(Proposition~\ref{prop:system} and the continuation paragraph above).  By
+Proposition~\ref{prop:monodromy}, $D=3n+1$, and \eqref{eq:P7-main} gives
+\begin{equation}\label{eq:modular-exact}
+  \trdeg_kk(b,Y_1,\dots,Y_n)=3n+1+p,
+\end{equation}
+where $p$ is the local dimension at $\xi$ of the incidence
+$\cI_X=\{x\in X_\theta:Y(x)=U_{b(x)}(\theta)\}$.  The projection to the
+$b$-coordinates identifies $\cI_X$ with $\{b'\text{ near }b:(\theta,b',U_{b'}(\theta))
+\in X\}$.  Near $\xi$ the fibre $X_\theta$ agrees, as a reduced germ, with
+$X'=\Loc_{\kbar}(b,Y)$: every component of $X_\theta\otimes\kbar$ through $\xi$
+contains $X'$, and all have dimension $\dim X-1=\dim X'$.
+
+Let $Z_*=\Loc_{\kbar}(\pit,z,\mathcal J(z))$ and $P_*=\Loc_{\kbar}(\mathbf P,\pit)$.  By
+\eqref{eq:Ub-theta} and Lemma~\ref{lem:legendre2}, $X'$ and $P_*$ correspond under
+an invertible algebraic change of coordinates.  By Lemma~\ref{lem:coord}, $\alpha$
+maps $P_*$ into $Z_*$, is finite, and $\dim P_*=\dim Z_*$; so $P_*$ is a component of
+$\alpha^{-1}(Z_*)$, and every component of $\alpha^{-1}(Z_*)$ through the actual point
+contains its $\kbar$-locus $P_*$, hence equals it.  For $w$ near $z$ let $\mathbf
+P(w)$ be the period data of $\phi_{b(w)}$ on the continued branch; then
+$\alpha(\mathbf P(w),\pit)=(\pit,w,\mathcal J(w))$ by Proposition~\ref{prop:jet}.
+Hence $\{w:(\pit,w,\mathcal J(w))\in Z_*\}=\{w:(\mathbf P(w),\pit)\in P_*\}$ near
+$z$, which is the image of $\cI_X$ under the local isomorphism $b\mapsto w$ of
+\eqref{eq:ratio}.  With Lemma~\ref{lem:coord} we obtain
+\begin{equation}\label{eq:modular-exact2}
+  \trdeg_kk(\pit,z,\mathcal J(z))=3n+1+\dim_z\{w:(\pit,w,\mathcal J(w))\in Z_*\}.
+\end{equation}
+By Lemma~\ref{lem:all-loci} with $B=\kbar$ and $G(w)=(\pit,\mathcal J(w))$, every
+irreducible $V$ over $\kbar$ containing $(z,\pit,\mathcal J(z))$ has every local
+incidence component of dimension $\dim V-(3n+1)$.  For a subtuple $F$ of length $N$
+and an irreducible $Z$ containing $(z,F(z))$, apply this to the cylinder over $Z$ in
+the omitted coordinates, of dimension $\dim Z+3n+1-N$, whose incidence is that of
+$Z$.  Taking $Z=\Loc_{\kbar}(z,F(z))$ gives $\trdeg_kk(z,F(z))=N+\dim_z\{\dots\}\ge N$.
+
+(b) If all $z_i\in\kbar$, then $Z_*$ lies in $\{w=z\}$, so the incidence in
+\eqref{eq:modular-exact2} is the point $z$, and $\trdeg_kk(\pit,\mathcal J(z))=3n+1$.
+By Lemma~\ref{lem:coord}, $\kbar(\pit,b_i,R_i,X_i:i)^{\rm alg}=
+\kbar(\pit,\mathcal J(z))^{\rm alg}$, so the $3n+1$ numbers $\pit,b_i,R_i,X_i$ are
+algebraically independent.  Let $1\le a<b'$.  By Proposition~\ref{prop:jet},
+$J_a^{b'}/J_{b'}^a=P_a(b,X)^{b'}/P_{b'}(b,X)^a$, a rational function of $X$ over
+$k(b)$ whose numerator and denominator have degrees $(a-1)b'$ and $(b'-1)a$, which
+differ; so it is not constant, and $X$ is algebraic over $k(b,J_a,J_{b'})$.  Since
+$P_a(b,X)\ne0$, $R$ is algebraic over $k(b,X,J_a)$, and $b$ is algebraic over
+$k(j)$.  Hence $\kbar(\pit,j(z_i),J_{a_i}(z_i),J_{b_i}(z_i):i)$ has transcendence
+degree $3n+1$, and its $3n+1$ generators are algebraically independent.
+\end{proof}
+
+For $n=1$ and algebraic $z$, Theorem~\ref{thm:F}(b) concerns $\pit$ and three
+values of $j$ and its Hasse derivatives; the algebraic independence of $\pit$ and the
+values $u(z)$, $E(z)$, $g(z)$, $h(z)$ of the Carlitz parameter and of the
+generators of the ring of Drinfeld quasi-modular forms is
+\cite[Theorem~A]{Bak26b}.
+
+%
+\section*{Declaration of generative AI assistance}
+
+The author used Claude (Anthropic) and ChatGPT/Codex (OpenAI) as research and
+software-assistance tools for exploratory mathematics, manuscript
+organization, literature searches, and language editing.  The AI-assisted
+workflow included an automated referee check of parts of the argument; it
+was not human peer review.  The author reviewed and approved the final
+manuscript and accepts full responsibility for its contents.
+
+%
+%
+%
+%
+%
+%
+%
+\begin{thebibliography}{99}
+
+\bibitem{ABP04}
+G.~W.~Anderson, W.~D.~Brownawell and M.~A.~Papanikolas,
+\newblock Determination of the algebraic relations among special
+$\Gamma$-values in positive characteristic,
+\newblock \emph{Ann. of Math. (2)} \textbf{160} (2004), 237--313.
+
+\bibitem{Ax71}
+J.~Ax,
+\newblock On Schanuel's conjectures,
+\newblock \emph{Ann. of Math. (2)} \textbf{93} (1971), 252--268.
+
+\bibitem{Bak26a}
+D.~C.~Baker,
+\newblock Frobenius genericity and transcendence without heights in positive
+characteristic,
+\newblock Version~1, Zenodo, 2026,
+\newblock \href{https://doi.org/10.5281/zenodo.25217002}{doi:10.5281/zenodo.25217002}.
+
+\bibitem{Bak26b}
+D.~C.~Baker,
+\newblock Heights, algebraic independence and Lehmer's problem for Drinfeld
+modules,
+\newblock Version~1, Zenodo, 2026,
+\newblock \href{https://doi.org/10.5281/zenodo.25217085}{doi:10.5281/zenodo.25217085}.
+
+\bibitem{Ber97}
+D.~Bertrand,
+\newblock Theta functions and transcendence,
+\newblock \emph{Ramanujan J.} \textbf{1} (1997), 339--350.
+
+\bibitem{BGR84}
+S.~Bosch, U.~G\"untzer and R.~Remmert,
+\newblock \emph{Non-Archimedean Analysis},
+\newblock Grundlehren der mathematischen Wissenschaften 261, Springer, 1984.
+
+\bibitem{BNS26}
+G.~Binyamini, D.~Novikov and F.~M.~Saettone,
+\newblock Ax--Schanuel for the Drinfeld $j$-function,
+\newblock preprint, arXiv:2609.37595, 2026.
+
+\bibitem{Bro01}
+W.~D.~Brownawell,
+\newblock Minimal extensions of algebraic groups and linear independence,
+\newblock \emph{J. Number Theory} \textbf{90} (2001), 239--254.
+
+\bibitem{BT73}
+A.~Borel and J.~Tits,
+\newblock Homomorphismes ``abstraits'' de groupes alg\'ebriques simples,
+\newblock \emph{Ann. of Math. (2)} \textbf{97} (1973), 499--571.
+
+\bibitem{Car38}
+L.~Carlitz,
+\newblock A class of polynomials,
+\newblock \emph{Trans. Amer. Math. Soc.} \textbf{43} (1938), 167--182.
+
+\bibitem{CP11}
+C.-Y.~Chang and M.~A.~Papanikolas,
+\newblock Algebraic relations among periods and logarithms of rank $2$
+Drinfeld modules,
+\newblock \emph{Amer. J. Math.} \textbf{133} (2011), 359--391.
+
+\bibitem{CP12}
+C.-Y.~Chang and M.~A.~Papanikolas,
+\newblock Algebraic independence of periods and logarithms of Drinfeld
+modules, with an appendix by B.~Conrad,
+\newblock \emph{J. Amer. Math. Soc.} \textbf{25} (2012), 123--150.
+
+\bibitem{CPY11}
+C.-Y.~Chang, M.~A.~Papanikolas and J.~Yu,
+\newblock Frobenius difference equations and algebraic independence of zeta
+values in positive equal characteristic,
+\newblock \emph{Algebra Number Theory} \textbf{5} (2011), 111--129.
+
+\bibitem{Den95}
+L.~Denis,
+\newblock Ind\'ependance alg\'ebrique et exponentielle de Carlitz,
+\newblock \emph{Acta Arith.} \textbf{69} (1995), 75--89.
+
+\bibitem{Dri74}
+V.~G.~Drinfeld,
+\newblock Elliptic modules,
+\newblock \emph{Mat. Sb.} \textbf{94(136)} (1974), 594--627; English transl.
+\emph{Math. USSR-Sb.} \textbf{23} (1974), 561--592.
+
+\bibitem{Gek88}
+E.-U.~Gekeler,
+\newblock On the coefficients of Drinfeld modular forms,
+\newblock \emph{Invent. Math.} \textbf{93} (1988), 667--700.
+
+\bibitem{Gek89}
+E.-U.~Gekeler,
+\newblock On the de Rham isomorphism for Drinfeld modules,
+\newblock \emph{J. Reine Angew. Math.} \textbf{401} (1989), 188--208.
+
+\bibitem{Gek89b}
+E.-U.~Gekeler,
+\newblock Quasi-periodic functions and Drinfeld modular forms,
+\newblock \emph{Compositio Math.} \textbf{69} (1989), 277--293.
+
+\bibitem{Goe26a}
+D.~Goel,
+\newblock Nesterenko's (2001) four-of-five conjecture is true, and in fact
+five of six with $\pi$,
+\newblock preprint, version~1, December 2026,
+\url{https://hexagonmath.org/abs/2612.01582}.
+
+\bibitem{Goe26b}
+D.~Goel,
+\newblock The multi-point modular Schanuel conjecture and Bertrand's (1997)
+conjectures are true,
+\newblock preprint, version~1, December 2026,
+\url{https://hexagonmath.org/abs/2612.01609}.
+
+\bibitem{Gos96}
+D.~Goss,
+\newblock \emph{Basic Structures of Function Field Arithmetic},
+\newblock Ergebnisse der Mathematik und ihrer Grenzgebiete (3) 35, Springer,
+1996.
+
+\bibitem{Hay74}
+D.~R.~Hayes,
+\newblock Explicit class field theory for rational function fields,
+\newblock \emph{Trans. Amer. Math. Soc.} \textbf{189} (1974), 77--91.
+
+\bibitem{Nes96}
+Yu.~V.~Nesterenko,
+\newblock Modular functions and transcendence questions,
+\newblock \emph{Mat. Sb.} \textbf{187} (1996), no.~9, 65--96; English transl.
+\emph{Sb. Math.} \textbf{187} (1996), 1319--1348.
+
+\bibitem{Pap08}
+M.~A.~Papanikolas,
+\newblock Tannakian duality for Anderson--Drinfeld motives and algebraic
+independence of Carlitz logarithms,
+\newblock \emph{Invent. Math.} \textbf{171} (2008), 123--174.
+
+\bibitem{Pel14}
+F.~Pellarin,
+\newblock Estimating the order of vanishing at infinity of Drinfeld
+quasi-modular forms,
+\newblock \emph{J. Reine Angew. Math.} \textbf{687} (2014), 1--42.
+
+\bibitem{Pel17}
+F.~Pellarin,
+\newblock On a variant of Schanuel conjecture for the Carlitz exponential,
+\newblock \emph{J. Th\'eor. Nombres Bordeaux} \textbf{29} (2017), 845--873.
+
+\bibitem{Pin97}
+R.~Pink,
+\newblock The Mumford--Tate conjecture for Drinfeld-modules,
+\newblock \emph{Publ. Res. Inst. Math. Sci.} \textbf{33} (1997), 393--425.
+
+\bibitem{Pin16}
+R.~Pink,
+\newblock Kummer theory for Drinfeld modules,
+\newblock \emph{Algebra Number Theory} \textbf{10} (2016), 215--234.
+
+\bibitem{PR09}
+R.~Pink and E.~R\"utsche,
+\newblock Adelic openness for Drinfeld modules in generic characteristic,
+\newblock \emph{J. Number Theory} \textbf{129} (2009), 882--907.
+
+\bibitem{Tag95}
+Y.~Taguchi,
+\newblock The Tate conjecture for $t$-motives,
+\newblock \emph{Proc. Amer. Math. Soc.} \textbf{123} (1995), 3285--3287.
+
+\bibitem{Tam94}
+A.~Tamagawa,
+\newblock Generalization of Anderson's $t$-motives and Tate conjecture,
+\newblock in \emph{Moduli Spaces, Galois Representations and $L$-Functions},
+RIMS K\^oky\^uroku 884, 1994, 154--159.
+
+\bibitem{Thi95}
+A.~Thiery,
+\newblock Th\'eor\`eme de Lindemann--Weierstrass pour les modules de
+Drinfeld,
+\newblock \emph{Compositio Math.} \textbf{95} (1995), 1--42.
+
+\bibitem{vdH04}
+G.-J.~van der Heiden,
+\newblock Weil pairing for Drinfeld modules,
+\newblock \emph{Monatsh. Math.} \textbf{143} (2004), 115--143.
+
+\bibitem{Yu86}
+J.~Yu,
+\newblock Transcendence and Drinfeld modules,
+\newblock \emph{Invent. Math.} \textbf{83} (1986), 507--517.
+
+\bibitem{Yu90}
+J.~Yu,
+\newblock On periods and quasi-periods of Drinfeld modules,
+\newblock \emph{Compositio Math.} \textbf{74} (1990), 235--245.
+
+\bibitem{Yu97}
+J.~Yu,
+\newblock Analytic homomorphisms into Drinfeld modules,
+\newblock \emph{Ann. of Math. (2)} \textbf{145} (1997), 215--233.
+
+\end{thebibliography}
+
+\end{document}
